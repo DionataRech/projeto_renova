@@ -73,4 +73,3 @@ export function FocusCarousel({ children, label, video = false, onNavigate, sele
     </div>
   );
 }
-

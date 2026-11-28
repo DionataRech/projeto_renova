@@ -12,7 +12,13 @@
 .treatmentGrid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 24px; }
 .treatmentCard { display: flex; flex-direction: column; min-width: 0; overflow: hidden; text-decoration: none; color: inherit; border-radius: 12px; border: 1px solid #d1d6cb; background: #ffffffb8; }
 .featuredCard { grid-row: span 2; }
-.treatmentCard:last-child { grid-column: 1 / -1; }
+.premiumCard { border-color: #ae9253; background: linear-gradient(135deg,#fffefa,#f0eee4); }
+.premiumCard .categoryIcon { color: #947238; }
+.proceduresSection { margin-top: 24px; }
+.proceduresGrid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 24px; }
+.proceduresGrid .cardBody h2 { font-size: 29px; }
+.facialNote { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 8px 18px; margin-top: 28px; color: #555f56; font-size: 16px; }
+.facialNote .cardContact { border: 0; padding: 10px 0; min-height: 44px; margin-top: 0; background: transparent; text-decoration: underline; text-underline-offset: 4px; }
 .featuredCard:hover { border-color: #a68a48; }
 .featuredImage { position: relative; aspect-ratio: 1.5; }
 .featuredImage img { object-fit: cover; }
@@ -64,7 +70,7 @@
 .feedbackCard p { margin: 0; }
 .feedbackCard:hover { border-color: #a68a48; }
 @media (max-width: 680px) {
-  .treatmentGrid { grid-template-columns: 1fr; gap: 18px; }
+  .treatmentGrid, .proceduresGrid { grid-template-columns: 1fr; gap: 18px; }
   .featuredCard { grid-row: auto; }
   .cardBody { padding: 23px; }
   .page h1 { font-size: 43px; }

@@ -72,7 +72,7 @@ export default function LinkBioPage() {
             </span>
             <span className={styles.cardCopy}>
               <span className={styles.cardTitle}>Tratamentos</span>
-              <span className={styles.cardDescription}>Criolipólise, facial e cuidados corporais</span>
+              <span className={styles.cardDescription}>Criolipólise, perda de peso e cuidados corporais</span>
             </span>
           </Link>
 

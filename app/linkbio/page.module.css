@@ -1,0 +1,88 @@
+.page {
+  --ink: #303332;
+  --green: #175c43;
+  --line: #d6d8d6;
+  --gold: #a77920;
+  color: var(--ink);
+  background: #fff;
+  min-height: 100svh;
+  padding: 26px 18px 20px;
+  font-family: var(--font-sans), Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+.container { max-width: 640px; margin: 0 auto; }
+.header { text-align: center; margin-bottom: 24px; }
+.logo { display: block; width: 260px; height: auto; margin: 0 auto 12px; }
+.header p { font-size: 14px; line-height: 1.6; color: #5e625f; }
+.header p span { padding: 0 4px; }
+.hero { position: relative; isolation: isolate; display: grid; grid-template-columns: 1.2fr 1fr; min-height: 330px; overflow: hidden; border-radius: 12px; background: #f0f0f0; }
+.heroCopy { align-self: center; padding: 28px 0 28px 28px; z-index: 1; }
+.hero h1 { font-family: var(--font-linkbio-serif), Georgia, serif; font-size: 45px; font-weight: 500; line-height: 1.04; letter-spacing: -.035em; text-wrap: balance; margin: 0; }
+.heroCopy p { margin: 18px 0 0; font-size: 17px; line-height: 1.5; color: #555b57; }
+.goldDetail { display: block; width: 76px; height: 2px; margin-top: 25px; background: linear-gradient(90deg,#966b1b,#f1d993,#a67827); }
+.portrait { position: relative; min-height: 330px; }
+.portrait img { object-fit: cover; object-position: 48% 36%; }
+.portrait::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg,#f0f0f0 0%,transparent 18%); pointer-events: none; }
+.primaryButton, .contactButton, .outlineButton { display: flex; align-items: center; justify-content: center; gap: 14px; text-decoration: none; min-height: 52px; border-radius: 8px; transition: box-shadow .2s ease, background-color .2s ease; }
+.primaryButton { margin-top: 14px; padding: 14px 16px; border: 1px solid #d1ad5c; color: #24251f; background: linear-gradient(112deg,#c69a42 0%,#e9cc86 23%,#f8e5b1 39%,#d2a64e 62%,#f1d799 83%,#c39840 100%); font-family: var(--font-linkbio-serif), Georgia, serif; font-size: 29px; line-height: 1.1; font-weight: 600; }
+.primaryButton:hover { box-shadow: 0 3px 16px #8d691d2a; }
+.whatsappIcon { flex: 0 0 auto; width: 27px; height: 27px; color: var(--green, #175c43); }
+.explore { margin-top: 23px; }
+.sectionTitle { display: flex; align-items: center; gap: 22px; margin: 0 0 12px; font-family: var(--font-linkbio-serif), Georgia, serif; font-weight: 500; font-size: 36px; line-height: 1.2; text-align: center; white-space: nowrap; }
+.sectionTitle::before, .sectionTitle::after { content: ""; flex: 1; height: 1px; background: #aeb3ae; }
+.card { appearance: none; display: grid; grid-template-columns: 34% 1fr; align-items: center; gap: 22px; width: 100%; padding: 13px 4px; color: inherit; background: transparent; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; text-align: left; text-decoration: none; cursor: pointer; font: inherit; transition: background-color .2s; }
+.card:hover { background-color: #f8faf8; }
+.thumbnail { display: block; position: relative; overflow: hidden; aspect-ratio: 1.9; border-radius: 8px; background: #f2f3f2; }
+.thumbnail img { object-fit: cover; }
+.cardCopy { display: block; min-width: 0; padding-left: 20px; border-left: 1px solid #b7bcb7; }
+.cardTitle { display: block; font-family: var(--font-linkbio-serif), Georgia, serif; font-size: 29px; line-height: 1.03; font-weight: 600; text-wrap: balance; }
+.cardDescription { display: block; margin-top: 6px; font-size: 16px; line-height: 1.4; color: #585d59; }
+.playIcon { position: absolute; inset: 0; display: grid; place-content: center; color: white; }
+.playIcon::before { content: ""; position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%); height: 39px; width: 39px; border-radius: 50%; background: #30383280; border: 1px solid #ffffffe6; }
+.playIcon svg { width: 18px; height: 18px; position: relative; margin-left: 2px; }
+.imageNote { margin: 8px 4px 0; font-size: 12px; line-height: 1.5; color: #6a6f6a; }
+.reviews { margin-top: 22px; border-top: 2px solid var(--gold); border-image: linear-gradient(90deg,#9c6e15,#ebd095,#9c6e15) 1; padding: 20px 10px 23px; text-align: center; }
+.reviews h2 { font-family: var(--font-linkbio-serif), Georgia, serif; font-weight: 500; font-size: 33px; line-height: 1.1; margin: 0; }
+.reviews p { font-size: 16px; line-height: 1.5; margin: 8px 0 16px; color: #585d59; }
+.outlineButton { width: fit-content; padding: 10px 22px; margin: 0 auto; border: 1px solid #727a73; color: #343b35; font-size: 16px; background: #fff; }
+.outlineButton:hover { background: #f2f6f3; }
+.brandIcon { display: inline-block; flex: 0 0 auto; width: 27px; height: 27px; background: var(--green, #175c43); mask: var(--brand-image) center/contain no-repeat; -webkit-mask: var(--brand-image) center/contain no-repeat; }
+.instagram { --brand-image: url('/images/icons8-instagram-50.png'); }
+.google { --brand-image: url('/images/icons8-google-meu-negócio-50.png'); }
+.socialLinks { display: grid; grid-template-columns: 1fr 1fr; padding: 16px 0; border-top: 1px solid var(--line); }
+.socialLinks a { display: flex; align-items: center; justify-content: center; gap: 12px; min-height: 44px; color: #3e4540; font-size: 16px; text-decoration: none; }
+.socialLinks a + a { border-left: 1px solid var(--line); }
+.socialLinks svg { width: 25px; height: 25px; color: var(--green); }
+.socialLinks a:hover { color: var(--green); text-decoration: underline; text-underline-offset: 4px; }
+.contactButton { background: linear-gradient(110deg,#3c403d,#2b302c); color: #fff; border: 1px solid #b88d37; padding: 12px 16px; font-size: 17px; font-weight: 500; }
+.contactButton .whatsappIcon { color: #fff; }
+.contactButton:hover { box-shadow: 0 3px 14px #253a2a20; }
+.copyright { margin: 16px 0 0; text-align: center; font-size: 12px; line-height: 1.5; color: #6a6f6a; }
+.page :is(a,button):focus-visible { outline: 3px solid #175c43; outline-offset: 4px; }
+.upcomingCard { cursor: default; }
+.upcomingCard:hover { background: transparent; }
+@media (max-width: 480px) {
+  .page { padding: 20px 14px 18px; }
+  .header { margin-bottom: 20px; }
+  .logo { width: 210px; }
+  .header p { font-size: 13px; }
+  .hero, .portrait { min-height: 255px; }
+  .heroCopy { padding: 22px 0 22px 18px; }
+  .hero h1 { font-size: clamp(28px,7.5vw,36px); }
+  .heroCopy p { margin-top: 12px; font-size: 15px; line-height: 1.45; }
+  .goldDetail { margin-top: 18px; width: 50px; }
+  .primaryButton { font-size: 25px; gap: 10px; min-height: 54px; padding: 13px 10px; }
+  .whatsappIcon { width: 24px; height: 24px; }
+  .sectionTitle { font-size: 30px; gap: 13px; }
+  .card { gap: 14px; padding: 13px 0; grid-template-columns: 33% 1fr; }
+  .thumbnail { aspect-ratio: 1.38; border-radius: 6px; }
+  .cardCopy { padding-left: 14px; }
+  .cardTitle { font-size: 25px; }
+  .cardDescription { font-size: 15px; line-height: 1.4; }
+  .reviews h2 { font-size: 29px; }
+  .reviews { padding-left: 0; padding-right: 0; }
+  .socialLinks a { gap: 9px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .page * { transition: none; }
+}

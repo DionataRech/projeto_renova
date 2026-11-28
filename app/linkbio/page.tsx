@@ -33,7 +33,7 @@ export default function LinkBioPage() {
       <div className={styles.container}>
         <header className={styles.header}>
           <Image src="/images/logotipo.jpeg" alt="Renova Clinic" width={1024} height={423}
-            priority sizes="(max-width: 680px) 124vw, 792px" className={styles.logo} />
+            priority sizes="(max-width: 680px) 87vw, 555px" className={styles.logo} />
         </header>
 
         <section className={styles.hero} aria-labelledby="welcome-title">
@@ -85,7 +85,6 @@ export default function LinkBioPage() {
               <span className={styles.cardDescription}>Veja os depoimentos</span>
             </span>
           </Link>
-          <p className={styles.imageNote}>Imagens dos cartões ilustrativas.</p>
         </nav>
 
         <section className={styles.reviews} aria-labelledby="reviews-title">

@@ -11,7 +11,7 @@
   -webkit-font-smoothing: antialiased;
 }
 .container { max-width: 640px; margin: 0 auto; }
-.header { position: relative; width: 100%; aspect-ratio: 828 / 340; overflow: hidden; margin-bottom: 24px; }
+.header { position: relative; width: 70%; aspect-ratio: 828 / 340; overflow: hidden; margin: 0 auto 24px; }
 .logo { position: absolute; display: block; width: 123.672%; max-width: none; height: auto; left: -11.715%; top: -7.647%; }
 .hero { position: relative; isolation: isolate; display: grid; grid-template-columns: 1.2fr 1fr; min-height: 330px; overflow: hidden; border-radius: 12px; background: linear-gradient(115deg,#f3f3f1 0%,#e0e3df 55%,#cbd2ca 100%); }
 .heroCopy { align-self: center; padding: 28px 0 28px 28px; z-index: 1; }
@@ -38,7 +38,6 @@
 .playIcon { position: absolute; inset: 0; display: grid; place-content: center; color: white; }
 .playIcon::before { content: ""; position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%); height: 39px; width: 39px; border-radius: 50%; background: #30383280; border: 1px solid #ffffffe6; }
 .playIcon svg { width: 18px; height: 18px; position: relative; margin-left: 2px; }
-.imageNote { margin: 8px 4px 0; font-size: 12px; line-height: 1.5; color: #6a6f6a; }
 .reviews { margin-top: 22px; border-top: 2px solid var(--gold); border-image: linear-gradient(90deg,#9c6e15,#ebd095,#9c6e15) 1; padding: 20px 10px 23px; text-align: center; }
 .reviews h2 { font-family: var(--font-linkbio-serif), Georgia, serif; font-weight: 500; font-size: 33px; line-height: 1.1; margin: 0; }
 .reviews p { font-size: 16px; line-height: 1.5; margin: 8px 0 16px; color: #585d59; }

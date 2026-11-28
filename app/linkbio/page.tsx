@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { MapPinPen, Play } from "lucide-react";
 import styles from "./page.module.css";
+import { RenovaLogo } from "@/components/brand/renova-logo";
 
 const whatsapp = "https://api.whatsapp.com/send/?phone=555196490632&text=" +
   encodeURIComponent("Olá! Vim pelo link da bio da Renova e gostaria de agendar uma avaliação.");
@@ -32,8 +33,7 @@ export default function LinkBioPage() {
     <main className={styles.page}>
       <div className={styles.container}>
         <header className={styles.header}>
-          <Image src="/images/logotipo.jpeg" alt="Renova Clinic" width={1024} height={423}
-            priority sizes="(max-width: 680px) 87vw, 555px" className={styles.logo} />
+          <RenovaLogo className={styles.metalLogo} />
         </header>
 
         <section className={styles.hero} aria-labelledby="welcome-title">

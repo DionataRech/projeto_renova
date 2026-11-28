@@ -1,10 +1,11 @@
 "use client";
 
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { Children, useEffect, useRef, useState, type ReactNode } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ChevronLeft, ChevronRight, MapPinPen, Play, Star, X } from "lucide-react";
 import * as Dialog from "@radix-ui/react-dialog";
+import { RenovaLogo } from "@/components/brand/renova-logo";
 import bio from "../linkbio/page.module.css";
 import styles from "./page.module.css";
 
@@ -25,59 +26,72 @@ function Carousel({ children, label, video = false, onNavigate }: {
   onNavigate?: () => void;
 }) {
   const viewport = useRef<HTMLDivElement>(null);
-  const [edges, setEdges] = useState({ previous: false, next: false });
+  const active = useRef(0);
+  const [activeIndex, setActiveIndex] = useState(0);
+  const slides = Children.toArray(children);
 
-  function checkEdges() {
+  function center(index: number, behavior: ScrollBehavior = 'smooth') {
+    const element = viewport.current;
+    const slide = element?.children[index] as HTMLElement | undefined;
+    if (!element || !slide) return;
+    if (index !== active.current) onNavigate?.();
+    element.scrollTo({
+      left: slide.offsetLeft + slide.offsetWidth / 2 - element.clientWidth / 2,
+      behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : behavior,
+    });
+  }
+
+  function checkCenter() {
     const element = viewport.current;
     if (!element) return;
-    setEdges({ previous: element.scrollLeft > 4, next: element.scrollLeft < element.scrollWidth - element.clientWidth - 4 });
+    const middle = element.scrollLeft + element.clientWidth / 2;
+    let closest = 0;
+    let distance = Infinity;
+    Array.from(element.children).forEach((child, index) => {
+      const slide = child as HTMLElement;
+      const difference = Math.abs(slide.offsetLeft + slide.offsetWidth / 2 - middle);
+      if (difference < distance) { closest = index; distance = difference; }
+    });
+    if (closest !== active.current) {
+      active.current = closest;
+      setActiveIndex(closest);
+      onNavigate?.();
+    }
   }
 
   useEffect(() => {
     const element = viewport.current;
     if (!element) return;
-    const observer = new ResizeObserver(checkEdges);
+    const observer = new ResizeObserver(() => center(active.current, 'instant'));
     observer.observe(element);
-    checkEdges();
     return () => observer.disconnect();
   }, []);
 
   function move(direction: number) {
-    const element = viewport.current;
-    if (!element) return;
-    onNavigate?.();
-    const cardWidth = element.firstElementChild?.getBoundingClientRect().width ?? element.clientWidth;
-    const gap = parseFloat(getComputedStyle(element).columnGap) || 0;
-    element.scrollBy({ left: direction * (cardWidth + gap), behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
-  }
-
-  function handleScroll() {
-    checkEdges();
-    const element = viewport.current;
-    const playingCard = element?.querySelector('video')?.closest('article');
-    if (element && playingCard) {
-      const frame = element.getBoundingClientRect();
-      const card = playingCard.getBoundingClientRect();
-      const visible = Math.max(0, Math.min(frame.right, card.right) - Math.max(frame.left, card.left));
-      if (visible < card.width / 2) onNavigate?.();
-    }
+    center(Math.max(0, Math.min(slides.length - 1, active.current + direction)));
   }
 
   return (
     <div className={`${styles.carousel} ${video ? styles.videoCarousel : ''}`}>
       <div ref={viewport} className={styles.carouselViewport} role="region" aria-roledescription="carrossel"
-        aria-label={label} tabIndex={0} onScroll={handleScroll} onKeyDown={(event) => {
+        aria-label={label} tabIndex={0} onScroll={checkCenter} onKeyDown={(event) => {
           if (event.target !== event.currentTarget) return;
           if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
             event.preventDefault();
             move(event.key === 'ArrowLeft' ? -1 : 1);
           }
         }}>
-        {children}
+        {slides.map((child, index) => (
+          <div key={index} className={styles.slide} data-active={index === activeIndex}
+            role="group" aria-roledescription="item" aria-label={`${index + 1} de ${slides.length}`}
+            onClick={() => { if (index !== active.current) center(index); }}>
+            <div inert={index !== activeIndex}>{child}</div>
+          </div>
+        ))}
       </div>
-      <button type="button" className={`${styles.carouselArrow} ${styles.previous}`} disabled={!edges.previous}
+      <button type="button" className={`${styles.carouselArrow} ${styles.previous}`} disabled={activeIndex === 0}
         aria-label={`Anterior: ${label}`} onClick={() => move(-1)}><ChevronLeft aria-hidden="true" /></button>
-      <button type="button" className={`${styles.carouselArrow} ${styles.next}`} disabled={!edges.next}
+      <button type="button" className={`${styles.carouselArrow} ${styles.next}`} disabled={activeIndex === slides.length - 1}
         aria-label={`Próximo: ${label}`} onClick={() => move(1)}><ChevronRight aria-hidden="true" /></button>
     </div>
   );
@@ -100,16 +114,13 @@ export default function FeedbackPage() {
       <div className={styles.container}>
         <header className={styles.header}>
           <Link href="/linkbio" className={`${bio.header} ${styles.brand}`} aria-label="Renova Clinic: voltar ao início">
-            <Image src="/images/logotipo.jpeg" alt="Renova Clinic" width={1024} height={423}
-              priority sizes="(max-width: 680px) 87vw, 555px" className={bio.logo} />
+            <RenovaLogo className={bio.metalLogo} />
           </Link>
           <h1 className={styles.srOnly}>Depoimentos</h1>
         </header>
 
         <section id="videos" className={styles.section} aria-labelledby="video-title">
-          <div className={styles.sectionHeading}>
-            <h2 id="video-title">Vídeos</h2>
-          </div>
+          <h2 id="video-title" className={styles.srOnly}>Vídeos</h2>
           <Carousel label="Vídeos das clientes" video onNavigate={() => setActiveVideo(null)}>
             {videos.map((id, index) => (
               <article className={styles.videoCard} key={id}>
@@ -118,7 +129,7 @@ export default function FeedbackPage() {
                     <video key={id} src={`/media/depoimentos/${id}.mp4`} poster={`/images/feedback/${id}.webp`}
                       controls playsInline autoPlay preload="none" aria-label={`Depoimento em vídeo ${index + 1}`}
                       onError={() => setFailedVideo(id)}>
-                      Seu navegador não conseguiu reproduzir o vídeo. Abra o depoimento no Instagram pelo link abaixo.
+                      Seu navegador não conseguiu reproduzir o vídeo.
                     </video>
                   ) : (
                     <button type="button" className={styles.videoPreview} aria-label={`Reproduzir depoimento ${index + 1}`}
@@ -126,24 +137,18 @@ export default function FeedbackPage() {
                       <Image src={`/images/feedback/${id}.webp`} alt="" fill
                         sizes="(max-width: 560px) 216px, 244px" />
                       <span className={styles.playButton}><Play aria-hidden="true" fill="currentColor" /></span>
-                      <span className={styles.watchLabel}>Assistir depoimento</span>
                     </button>
                   )}
                 </div>
-                {failedVideo === id && <p className={styles.videoError} role="status">Não foi possível carregar. Você também pode assistir no Instagram.</p>}
-                <a href={`https://www.instagram.com/reel/${id}/`} target="_blank" rel="noopener noreferrer" className={styles.sourceLink}>
-                  <span className={`${bio.brandIcon} ${bio.instagram}`} aria-hidden="true" />Ver no Instagram
-                </a>
+                {failedVideo === id && <p className={styles.videoError} role="status">Não foi possível carregar o vídeo. <a href={`https://www.instagram.com/reel/${id}/`} target="_blank" rel="noopener noreferrer">Abrir publicação original</a></p>}
               </article>
             ))}
           </Carousel>
         </section>
 
         <section id="mensagens" className={styles.section} aria-labelledby="message-title">
-          <div className={styles.sectionHeading}>
-            <h2 id="message-title">Mensagens</h2>
-            <p>Toque para ampliar.</p>
-          </div>
+          <h2 id="message-title" className={styles.srOnly}>Mensagens</h2>
+          <p className={styles.amplifyHint}>Toque para ampliar.</p>
           <Dialog.Root open={selectedMessage !== null} onOpenChange={(open) => { if (!open) setSelectedMessage(null); }}>
             <Carousel label="Mensagens das clientes" onNavigate={() => setActiveVideo(null)}>
               {messages.map((src, index) => (
@@ -152,7 +157,6 @@ export default function FeedbackPage() {
                     aria-haspopup="dialog" aria-label={`Ampliar mensagem ${index + 1}`}>
                     <span className={styles.messageImage}><Image src={src} alt={`Mensagem de uma cliente da Renova, ${index + 1}`} fill
                       sizes="(max-width: 560px) 220px, 250px" /></span>
-                    <span className={styles.enlargeLabel}>Ampliar mensagem</span>
                   </button>
               ))}
             </Carousel>

@@ -81,3 +81,5 @@
 @media (prefers-reduced-motion: reduce) {
   .page * { transition: none; }
 }
+
+.metalLogo { display: block; width: 100%; height: 100%; }

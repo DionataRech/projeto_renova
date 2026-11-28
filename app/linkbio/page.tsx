@@ -66,7 +66,7 @@ export default function LinkBioPage() {
             </span>
           </Link>
 
-          <Link href="/" className={styles.card}>
+          <Link href="/tratamentos" className={styles.card}>
             <span className={styles.thumbnail}>
               <Image src="/images/linkbio/tratamentos.webp" alt="" fill sizes="(max-width: 680px) 32vw, 200px" />
             </span>

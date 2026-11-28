@@ -33,8 +33,7 @@ export default function LinkBioPage() {
       <div className={styles.container}>
         <header className={styles.header}>
           <Image src="/images/logotipo.jpeg" alt="Renova Clinic" width={1024} height={423}
-            priority sizes="(max-width: 480px) 220px, 280px" className={styles.logo} />
-          <p>Campo Bom <span aria-hidden="true">·</span> Santo Antônio da Patrulha</p>
+            priority sizes="(max-width: 480px) 280px, 320px" className={styles.logo} />
         </header>
 
         <section className={styles.hero} aria-labelledby="welcome-title">

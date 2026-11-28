@@ -1,0 +1,84 @@
+.page { padding-bottom: 30px; }
+.container { max-width: 1040px; margin: 0 auto; }
+.backLink { display: inline-flex; align-items: center; min-height: 44px; color: #345442; font-size: 14px; text-decoration: none; }
+.backLink:hover { text-decoration: underline; text-underline-offset: 4px; }
+.header { text-align: center; padding: 0 0 36px; }
+.brand { max-width: 448px; margin-bottom: 24px; }
+.header h1, .sectionHeading h2, .contact h2 { font-family: var(--font-linkbio-serif), Georgia, serif; font-weight: 500; line-height: 1.1; letter-spacing: -.025em; }
+.header h1 { font-size: clamp(44px,7vw,62px); margin: 0; }
+.header > p { margin: 12px auto 0; font-size: 17px; color: #585f59; line-height: 1.6; }
+.sectionNav { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 25px; margin-top: 22px; }
+.sectionNav a { color: #25563d; font-size: 14px; min-height: 44px; display: inline-flex; align-items: center; border-bottom: 1px solid #a88a46; text-decoration: none; }
+.sectionNav a:hover { border-bottom-color: #25563d; }
+.section { padding: 32px 0; border-top: 1px solid #c8cbbb; scroll-margin-top: 24px; }
+.sectionHeading { margin-bottom: 24px; }
+.sectionHeading h2 { font-size: 37px; margin: 0; }
+.sectionHeading p { margin: 9px 0 0; color: #585f59; font-size: 16px; line-height: 1.6; }
+.videoGrid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 22px; align-items: start; }
+.videoCard { min-width: 0; border: 1px solid #d5d8ce; border-radius: 11px; overflow: hidden; background: #fffdf9; }
+.videoFrame { position: relative; aspect-ratio: 9 / 16; background: #202722; }
+.videoFrame video { display: block; width: 100%; height: 100%; object-fit: contain; }
+.videoPreview { position: absolute; inset: 0; display: block; width: 100%; height: 100%; padding: 0; border: 0; cursor: pointer; color: #fff; background: #202722; }
+.videoPreview img { object-fit: contain; }
+.videoPreview::after { content: ""; position: absolute; inset: 55% 0 0; background: linear-gradient(transparent,#101b12b3); pointer-events: none; }
+.playButton { position: absolute; z-index: 1; left: 50%; top: 50%; transform: translate(-50%,-50%); height: 60px; width: 60px; display: grid; place-items: center; border: 1px solid #f5e3b1; border-radius: 50%; color: #fff; background: #193a2ab3; transition: background-color .2s; }
+.playButton svg { width: 23px; height: 23px; margin-left: 4px; }
+.videoPreview:hover .playButton { background: #193a2a; }
+.watchLabel { position: absolute; z-index: 1; bottom: 25px; left: 12px; right: 12px; text-align: center; font-size: 15px; font-weight: 500; }
+.sourceLink { display: flex; justify-content: center; align-items: center; gap: 9px; min-height: 54px; color: #3b5142; font-size: 14px; text-decoration: none; }
+.sourceLink:hover { text-decoration: underline; text-underline-offset: 4px; }
+.sourceLink span { width: 22px; height: 22px; }
+.videoError { font-size: 14px; color: #414a42; line-height: 1.5; padding: 12px; }
+.centered { margin: 24px 0 4px; text-align: center; }
+.messageGallery { display: grid; grid-auto-flow: column; grid-auto-columns: calc((100% - 40px) / 3); gap: 20px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; padding: 3px 3px 15px; scrollbar-color: #a49b7b transparent; scrollbar-width: thin; }
+.messageCard { display: flex; flex-direction: column; width: 100%; scroll-snap-align: start; padding: 15px; border: 1px solid #d5d8ce; border-radius: 10px; background: #fff; color: #2d503b; cursor: zoom-in; }
+.messageImage { display: block; position: relative; width: 100%; height: 240px; }
+.messageImage img { object-fit: contain; }
+.enlargeLabel { display: block; padding-top: 15px; font-size: 14px; text-align: center; }
+.galleryControls { display: flex; justify-content: flex-end; gap: 10px; margin-top: 12px; }
+.galleryControls button { min-height: 44px; padding: 9px 18px; border: 1px solid #959f91; border-radius: 6px; background: transparent; color: #345442; cursor: pointer; font-size: 14px; }
+.galleryControls button:hover { background: #fff7; }
+.reviewGrid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 20px; }
+.reviewCard { display: flex; flex-direction: column; border: 1px solid #d5d8ce; border-top: 2px solid #c0a361; border-radius: 10px; padding: 25px; background: #ffffffbd; }
+.stars { display: flex; gap: 4px; color: #997321; margin-bottom: 18px; }
+.stars svg { width: 16px; height: 16px; }
+.reviewCard blockquote { margin: 0; font-size: 16px; line-height: 1.7; color: #464d46; overflow-wrap: anywhere; }
+.reviewAuthor { display: flex; align-items: center; gap: 12px; margin-top: auto; padding-top: 22px; }
+.initials { display: grid; place-items: center; flex: 0 0 38px; width: 38px; height: 38px; border-radius: 50%; background: #e7ece4; color: #295139; font-size: 13px; }
+.reviewAuthor h3 { font-size: 14px; font-weight: 600; line-height: 1.5; margin: 0; }
+.reviewAuthor p { font-size: 12px; line-height: 1.5; margin: 2px 0 0; color: #667063; }
+.contact { max-width: 640px; margin: 24px auto 0; border-top: 1px solid #af8a38; padding: 30px 0; text-align: center; }
+.contact h2 { font-size: 39px; margin: 0; }
+.contact p { color: #585f59; font-size: 16px; line-height: 1.6; margin: 12px 0 24px; }
+.footer { max-width: 640px; margin: 0 auto; text-align: center; }
+.overlay { position: fixed; z-index: 60; inset: 0; background: #142319cc; }
+.messageDialog { position: fixed; z-index: 61; top: 50%; left: 50%; transform: translate(-50%,-50%); width: calc(100% - 28px); max-width: 740px; max-height: 94svh; overflow: auto; padding: 26px; background: #f8f9f6; color: #303832; border-radius: 12px; font-family: var(--font-sans),Arial,sans-serif; }
+.dialogTitle { font-family: Georgia,serif; font-size: 25px; line-height: 1.3; padding-right: 30px; margin: 0 0 9px; }
+.dialogDescription { margin: 0 0 16px; font-size: 14px; line-height: 1.5; color: #5c675c; }
+.enlargedImage { display: block; width: 100%; height: auto; max-height: 72svh; object-fit: contain; }
+.closeButton { position: absolute; top: 5px; right: 5px; display: grid; place-items: center; height: 44px; width: 44px; border: 0; border-radius: 50%; background: transparent; color: #345442; cursor: pointer; }
+.messageDialog button:focus-visible, .messageGallery:focus-visible { outline: 3px solid #175c43; outline-offset: 3px; }
+@media (max-width: 850px) {
+  .videoGrid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16px; }
+  .reviewGrid { grid-template-columns: 1fr; }
+  .reviewAuthor { margin-top: 0; }
+  .messageGallery { grid-auto-columns: calc((100% - 20px) / 2); }
+}
+@media (max-width: 560px) {
+  .header { padding-bottom: 24px; }
+  .brand { width: 70%; }
+  .header h1 { font-size: 44px; }
+  .header > p { font-size: 16px; max-width: 290px; }
+  .section { padding: 25px 0; }
+  .sectionHeading h2 { font-size: 32px; }
+  .sectionHeading p { font-size: 15px; }
+  .videoGrid { grid-template-columns: 1fr; justify-items: center; gap: 20px; }
+  .videoCard { width: 100%; max-width: 360px; }
+  .messageGallery { grid-auto-columns: 86%; gap: 14px; }
+  .messageImage { height: 260px; }
+  .contact h2 { font-size: 34px; }
+  .reviewCard { padding: 22px; }
+  .messageDialog { padding: 20px; }
+  .dialogTitle { font-size: 22px; }
+}
+@media (prefers-reduced-motion: reduce) { .playButton { transition: none; } }

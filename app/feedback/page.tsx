@@ -1,322 +1,170 @@
 "use client";
-import Image from "next/image";
-import { Button } from "@/components/ui/button";
-import { ArrowRight } from "lucide-react";
 
-import { TestimonialCard } from "@/components/ui/testimonial-card";
-import { GoogleReviewCard } from "@/components/ui/google-review-card";
-import { SectionHeader } from "@/components/ui/section-header";
-import { TestimonialsCarousel } from "@/components/ui/testimonials-carousel";
+import { useRef, useState } from "react";
+import Image from "next/image";
+import Link from "next/link";
+import { MapPinPen, Play, Star, X } from "lucide-react";
+import * as Dialog from "@radix-ui/react-dialog";
+import bio from "../linkbio/page.module.css";
+import styles from "./page.module.css";
+
+const videos = ["DUVyAQlALpo", "DQxZBfLCYuS", "DNs5iSgwFdR", "DNWiuL0NzA3", "DKkw2wpS_QS", "DFq78xptW2F", "C_1AUl2SaLy"];
+const messages = Array.from({ length: 8 }, (_, i) => `/images/testmonials/${i + 1}.webp`);
+const whatsapp = "https://api.whatsapp.com/send/?phone=555196490632&text=" +
+  encodeURIComponent("Olá! Vi os depoimentos da Renova e gostaria de agendar uma avaliação.");
+const reviews = [
+  { author: "Camila Loch", initials: "CL", text: "Melhor experiência e referência em estética da região! Talia tem mãos de fada! Super recomendo ✨" },
+  { author: "Adriana Potura", initials: "AP", text: "Melhor lugar para quem decide cuidar do seu corpo Profissionais capacitadas, queridas, as melhores! Ambiente acolhedor. Sempre nos recebem com sorriso no rosto.Super indico pra você que quer virar a chave e fazer alguma coisa por você!!!E o melhor sempre tem uma promoção, aproveitem !! ❤️." },
+  { author: "Berenice Taques", initials: "BT", text: "Clinica maravilhosaaaa...atendimento espetacular...super indico !!" },
+];
 
 export default function FeedbackPage() {
-  const whatsappLink =
-    "https://api.whatsapp.com/send/?phone=+555196490632&text=Vim+do+feedback+e+gostaria+de+agendar+uma+avaliação";
+  const [showAll, setShowAll] = useState(false);
+  const [activeVideo, setActiveVideo] = useState<string | null>(null);
+  const [failedVideo, setFailedVideo] = useState<string | null>(null);
+  const [selectedMessage, setSelectedMessage] = useState<number | null>(null);
+  const gallery = useRef<HTMLDivElement>(null);
+  const messageButtons = useRef<(HTMLButtonElement | null)[]>([]);
+  const lastMessage = useRef(0);
 
-  // imagens usadas pelo carrossel antigo de depoimentos
-  const carouselImages = [
-    "/images/testmonials/1.webp",
-    "/images/testmonials/2.webp",
-    "/images/testmonials/3.webp",
-    "/images/testmonials/4.webp",
-    "/images/testmonials/5.webp",
-    "/images/testmonials/6.webp",
-    "/images/testmonials/7.webp",
-    "/images/testmonials/8.webp",
-  ];
+  function trackContact() {
+    const analytics = window as Window & { gtag?: (...args: unknown[]) => void };
+    analytics.gtag?.("event", "whatsapp_click", { page: "feedback", placement: "footer" });
+  }
 
-  const instagramPosts = [
-    { id: 1, url: "https://www.instagram.com/p/DUVyAQlALpo/" },
-    { id: 2, url: "https://www.instagram.com/p/DQxZBfLCYuS/" },
-    { id: 3, url: "https://www.instagram.com/p/DPFYIzKiZqK/" },
-    { id: 4, url: "https://www.instagram.com/p/DNs5iSgwFdR/" },
-    { id: 4, url: "https://www.instagram.com/p/DNWiuL0NzA3/" },
-    { id: 4, url: "https://www.instagram.com/p/DKkw2wpS_QS/" },
-    { id: 4, url: "https://www.instagram.com/p/DFq78xptW2F/" },
-    { id: 4, url: "https://www.instagram.com/p/C_1AUl2SaLy/" },
-  ];
-
-  const googleReviews = [
-    {
-      id: 1,
-      author: "Camila Loch",
-      text: "Melhor experiência e referência em estética da região! Talia tem mãos de fada! Super recomendo ✨",
-      rating: 5,
-      date: "Há 2 semanas",
-      profilePic: "/images/profiles/camilaloch.png",
-    },
-    {
-      id: 2,
-      author: "Adriana Potura",
-      text: "Melhor lugar para quem decide cuidar do seu corpo Profissionais capacitadas, queridas, as melhores! Ambiente acolhedor. Sempre nos recebem com sorriso no rosto.Super indico pra você que quer virar a chave e fazer alguma coisa por você!!!E o melhor sempre tem uma promoção, aproveitem !! ❤️.",
-      rating: 5,
-      date: "Há 4 semanas",
-      profilePic: "/images/profiles/letra.png",
-    },
-    {
-      id: 3,
-      author: "Berenice Taques",
-      text: "Clinica maravilhosaaaa...atendimento espetacular...super indico !!",
-      rating: 5,
-      date: "Há 1 mês",
-      profilePic: "/images/profiles/amanda.web.png",
-    },
-  ];
   return (
-    <main className="min-h-screen bg-background">
-      <section className="relative min-h-[45vh] bg-gradient-to-b from-secondary/30 to-background flex items-center  lg:py-24 overflow-hidden">
-        <div className="container mx-auto px-4">
-          <div className="max-w-3xl mx-auto text-center space-y-6">
-            <Image
-              src="/images/logotipo.jpeg"
-              alt="Renova Clinic"
-              width={120}
-              height={400}
-              className="h-auto w-auto mx-auto rounded-full animate-fade-in"
-            />
-
-            <h1
-              className="font-serif text-4xl md:text-5xl lg:text-6xl text-foreground leading-tight animate-fade-in"
-              style={{ animationDelay: "100ms" }}
-            >
-              Vidas transformadas pela confiança na Renova Clinic
-            </h1>
-
-            <p
-              className="text-lg md:text-xl text-muted-foreground leading-relaxed max-w-2xl mx-auto animate-fade-in"
-              style={{ animationDelay: "200ms" }}
-            >
-              Confira os depoimentos de clientes que já alcançaram seus
-              objetivos estéticos e recuperaram a confiança no corpo.
-            </p>
-
-            <div
-              className="pt-4 animate-fade-in"
-              style={{ animationDelay: "300ms" }}
-            >
-              <a href={whatsappLink} target="_blank" rel="noopener noreferrer">
-                <Button
-                  size="lg"
-                  className="rounded-full mt-8 bg-primary text-primary-foreground hover:bg-primary/90 transition-all duration-300 shadow-lg hover:shadow-xl hover:scale-105"
-                >
-                  Comece sua transformação
-                  <ArrowRight className="w-5 h-5 ml-2" />
-                </Button>
-              </a>
-            </div>
+    <main className={`${bio.page} ${styles.page}`}>
+      <div className={styles.container}>
+        <Link href="/linkbio" className={styles.backLink}>Voltar ao início</Link>
+        <header className={styles.header}>
+          <div className={`${bio.header} ${styles.brand}`}>
+            <Image src="/images/logotipo.jpeg" alt="Renova Clinic" width={1024} height={423}
+              priority sizes="(max-width: 680px) 87vw, 555px" className={bio.logo} />
           </div>
-        </div>
-      </section>
+          <h1>Depoimentos</h1>
+          <p>O que nossas clientes contam sobre a Renova.</p>
+          <nav className={styles.sectionNav} aria-label="Depoimentos por formato">
+            <a href="#videos">Vídeos</a><a href="#mensagens">Mensagens</a><a href="#avaliacoes">Google</a>
+          </nav>
+        </header>
 
-      {/* Instagram Posts */}
-      <section className="  bg-background">
-        <div className="container mx-auto px-4">
-          <div className="max-w-5xl mx-auto">
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
-              {instagramPosts.map((post, index) => (
-                <div
-                  key={post.id}
-                  className="rounded-lg overflow-hidden shadow-md hover:shadow-lg transition-shadow duration-300 animate-fade-in"
-                  style={{ animationDelay: `${index * 100}ms` }}
-                >
-                  <iframe
-                    src={`${post.url}embed`}
-                    width="100%"
-                    height="500"
-                    frameBorder="0"
-                    scrolling="no"
-                    allowTransparency
-                    className="w-full"
-                  />
+        <section id="videos" className={styles.section} aria-labelledby="video-title">
+          <div className={styles.sectionHeading}>
+            <h2 id="video-title">Em vídeo</h2>
+            <p>Histórias contadas por quem já esteve aqui.</p>
+          </div>
+          <div className={styles.videoGrid}>
+            {(showAll ? videos : videos.slice(0, 3)).map((id, index) => (
+              <article className={styles.videoCard} key={id}>
+                <div className={styles.videoFrame}>
+                  {activeVideo === id && failedVideo !== id ? (
+                    <video key={id} src={`/media/depoimentos/${id}.mp4`} poster={`/images/feedback/${id}.webp`}
+                      controls playsInline autoPlay preload="none" aria-label={`Depoimento em vídeo ${index + 1}`}
+                      onError={() => setFailedVideo(id)}>
+                      Seu navegador não conseguiu reproduzir o vídeo. Abra o depoimento no Instagram pelo link abaixo.
+                    </video>
+                  ) : (
+                    <button type="button" className={styles.videoPreview} aria-label={`Reproduzir depoimento ${index + 1}`}
+                      onClick={() => { setFailedVideo(null); setActiveVideo(id); }}>
+                      <Image src={`/images/feedback/${id}.webp`} alt="" fill
+                        sizes="(max-width: 560px) 88vw, (max-width: 850px) 45vw, 320px" />
+                      <span className={styles.playButton}><Play aria-hidden="true" fill="currentColor" /></span>
+                      <span className={styles.watchLabel}>Assistir depoimento</span>
+                    </button>
+                  )}
                 </div>
+                {failedVideo === id && <p className={styles.videoError} role="status">Não foi possível carregar. Você também pode assistir no Instagram.</p>}
+                <a href={`https://www.instagram.com/reel/${id}/`} target="_blank" rel="noopener noreferrer" className={styles.sourceLink}>
+                  <span className={`${bio.brandIcon} ${bio.instagram}`} aria-hidden="true" />Ver no Instagram
+                </a>
+              </article>
+            ))}
+          </div>
+          <div className={styles.centered}>
+            <button className={bio.outlineButton} type="button" aria-expanded={showAll}
+              onClick={() => { setShowAll(!showAll); if (showAll && activeVideo && videos.indexOf(activeVideo) > 2) setActiveVideo(null); }}>
+              {showAll ? "Mostrar menos" : "Ver mais vídeos"}
+            </button>
+          </div>
+        </section>
+
+        <section id="mensagens" className={styles.section} aria-labelledby="message-title">
+          <div className={styles.sectionHeading}>
+            <h2 id="message-title">Mensagens</h2>
+            <p>Carinho que chega depois do atendimento. Toque para ampliar.</p>
+          </div>
+          <Dialog.Root open={selectedMessage !== null} onOpenChange={(open) => { if (!open) setSelectedMessage(null); }}>
+            <div className={styles.messageGallery} ref={gallery} tabIndex={0} role="region" aria-label="Mensagens das clientes">
+              {messages.map((src, index) => (
+                  <button key={src} ref={(node) => { messageButtons.current[index] = node; }} type="button" className={styles.messageCard}
+                    onClick={() => { lastMessage.current = index; setActiveVideo(null); setSelectedMessage(index); }}
+                    aria-haspopup="dialog" aria-label={`Ampliar mensagem ${index + 1}`}>
+                    <span className={styles.messageImage}><Image src={src} alt={`Mensagem de uma cliente da Renova, ${index + 1}`} fill
+                      sizes="(max-width: 560px) 80vw, (max-width: 850px) 40vw, 310px" /></span>
+                    <span className={styles.enlargeLabel}>Ampliar mensagem</span>
+                  </button>
               ))}
             </div>
-
-            <div className="text-center animate-fade-in">
-              <a
-                href="https://www.instagram.com/renova.clinicb/"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <Button
-                  variant="outline"
-                  size="lg"
-                  className="rounded-full border-primary text-primary hover:bg-primary/10 transition-all duration-300 hover:scale-105"
-                >
-                  Ver mais no Instagram
-                  <ArrowRight className="w-5 h-5 ml-2" />
-                </Button>
-              </a>
-            </div>
+            <Dialog.Portal>
+              <Dialog.Overlay className={styles.overlay} />
+              <Dialog.Content className={styles.messageDialog} onCloseAutoFocus={(event) => {
+                event.preventDefault();
+                messageButtons.current[lastMessage.current]?.focus();
+              }}>
+                <Dialog.Title className={styles.dialogTitle}>Mensagem de uma cliente</Dialog.Title>
+                <Dialog.Description className={styles.dialogDescription}>Depoimento compartilhado com a Renova Clinic.</Dialog.Description>
+                {selectedMessage !== null && <Image src={messages[selectedMessage]} alt={`Mensagem ${selectedMessage + 1} ampliada`}
+                  width={1200} height={1000} sizes="(max-width: 760px) 90vw, 700px" className={styles.enlargedImage} />}
+                <Dialog.Close className={styles.closeButton} aria-label="Fechar mensagem"><X aria-hidden="true" /></Dialog.Close>
+              </Dialog.Content>
+            </Dialog.Portal>
+          </Dialog.Root>
+          <div className={styles.galleryControls}>
+            <button type="button" onClick={() => gallery.current?.scrollBy({ left: -gallery.current.clientWidth * .85, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' })}>Anterior</button>
+            <button type="button" onClick={() => gallery.current?.scrollBy({ left: gallery.current.clientWidth * .85, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' })}>Próxima</button>
           </div>
-        </div>
-      </section>
-      {/* Carousel de Feedbacks */}
-      <section className="py-16 lg:py-24 bg-white">
-        <div className="container mx-auto px-4">
-          <div className="max-w-5xl mx-auto text-center">
-            <h2 className="font-serif text-xl sm:text-2xl md:text-3xl lg:text-4xl text-foreground mb-8 text-balance">
-              Mini Depoimentos que aquecem o Coração (prints de conversas de
-              WhatsApp, Faceboock e do Instagram)
-            </h2>
+        </section>
 
-            <TestimonialsCarousel images={carouselImages} />
+        <section id="avaliacoes" className={styles.section} aria-labelledby="review-title">
+          <div className={styles.sectionHeading}>
+            <h2 id="review-title">No Google</h2>
+            <p>Avaliações de quem escolheu a Renova.</p>
           </div>
-        </div>
-      </section>
-
-      {/* Text Testimonials */}
-      <section className="py-16 lg:py-24 bg-white">
-        <div className="container mx-auto px-4">
-          <div className="max-w-5xl mx-auto">
-            <SectionHeader
-              title="O que nossos clientes dizem no Google"
-              subtitle="Confira avaliações da nossa clínica"
-            />
-
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mt-8">
-              {googleReviews.map((review, index) => (
-                <div
-                  key={review.id}
-                  className="animate-fade-in"
-                  style={{ animationDelay: `${index * 50}ms` }}
-                >
-                  <GoogleReviewCard {...review} />
+          <div className={styles.reviewGrid}>
+            {reviews.map((review) => (
+              <article key={review.author} className={styles.reviewCard}>
+                <div className={styles.stars} role="img" aria-label="5 de 5 estrelas">
+                  {Array.from({ length: 5 }, (_, i) => <Star key={i} fill="currentColor" aria-hidden="true" />)}
                 </div>
-              ))}
-            </div>
-
-            <div className="text-center mt-12">
-              <a
-                href="https://www.google.com/search?q=Renova+Clinic&stick=H4sIAAAAAAAA_-NgU1I1qLA0NbQ0MbQ0NDEyNjRISTG2MqgwsrRMsTBNMjBOs0w0NjW0WMTKG5Sal1-WqOCck5mXmQwAOAG2pTkAAAA&hl=pt-BR&mat=CTRMcuch9zyTElYBTVDHnjwgY-kRenNYc7CHdAwN_lJmKsCOmSC7f_62QoNrO-CFyV2qEWVyF0Uuu1eOkVh3dHBRMUAT60fILjb4kLYdWbRjMxlFWBXPZsScZzbWNQjZKg&authuser=1#mpd=~10609626547167054900/customers/reviews"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <Button
-                  variant="outline"
-                  size="lg"
-                  className="rounded-full border-primary text-primary hover:bg-primary/10 transition-all duration-300 px-8"
-                >
-                  Ver todas as avaliações no Google
-                  <ArrowRight className="w-5 h-5 ml-2" />
-                </Button>
-              </a>
-            </div>
+                <blockquote>{review.text}</blockquote>
+                <div className={styles.reviewAuthor}>
+                  <span className={styles.initials} aria-hidden="true">{review.initials}</span>
+                  <div><h3>{review.author}</h3><p>Avaliação no Google</p></div>
+                </div>
+              </article>
+            ))}
           </div>
-        </div>
-      </section>
-
-      {/* Final CTA */}
-      <section className="relative py-20 lg:py-32 bg-gradient-to-r from-primary/10 via-background to-secondary/10 overflow-hidden">
-        <div className="absolute inset-0 -z-10">
-          <div className="absolute top-0 right-0 w-96 h-96 bg-primary/5 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2" />
-          <div className="absolute bottom-0 left-0 w-96 h-96 bg-secondary/5 rounded-full blur-3xl translate-y-1/2 -translate-x-1/2" />
-        </div>
-
-        <div className="container mx-auto px-4">
-          <div className="max-w-3xl mx-auto text-center space-y-8">
-            <h2 className="font-serif text-4xl md:text-5xl lg:text-6xl text-foreground leading-tight">
-              Pronto para sua transformação?
-            </h2>
-
-            <p className="text-xl md:text-2xl text-muted-foreground leading-relaxed">
-              Agende uma avaliação sem compromisso com a nossa especialista e
-              descubra as melhores opções para você.
-            </p>
-
-            <div className="flex flex-col sm:flex-row gap-4 justify-center pt-4">
-              <a href={whatsappLink} target="_blank" rel="noopener noreferrer">
-                <Button
-                  size="lg"
-                  className="w-full sm:w-auto rounded-full bg-primary text-primary-foreground hover:bg-primary/90 transition-all duration-300 shadow-lg hover:shadow-xl transform hover:scale-105 px-8"
-                >
-                  Agendar Avaliação
-                  <ArrowRight className="w-5 h-5 ml-2" />
-                </Button>
-              </a>
-              <a
-                href="https://maps.app.goo.gl/RknWxf9cmr4a1E8D7"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <Button
-                  size="lg"
-                  variant="outline"
-                  className="w-full sm:w-auto rounded-full border-primary text-primary hover:bg-primary/10 transition-all duration-300 px-8"
-                >
-                  Localização
-                </Button>
-              </a>
-            </div>
-
-            <p className="text-sm text-muted-foreground pt-4">
-              📍 Campo Bom & Santo Antônio da Patrulha - RS
-            </p>
+          <div className={styles.centered}>
+            <a href="https://g.page/r/CRg1mj-whZ0pEBM" target="_blank" rel="noopener noreferrer" className={bio.outlineButton}>
+              Ver avaliações<span className={`${bio.brandIcon} ${bio.google}`} aria-hidden="true" />
+            </a>
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* Footer */}
-      <footer className="bg-foreground text-background py-12">
-        <div className="container mx-auto px-4">
-          <div className="max-w-5xl mx-auto">
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
-              <div>
-                <h3 className="font-serif text-lg mb-4">Renova Clinic</h3>
-                <p className="text-sm text-background/70">
-                  Clínica estética especializada em criolipólise
-                </p>
-              </div>
-              <div>
-                <h4 className="font-semibold mb-4">Links Rápidos</h4>
-                <ul className="space-y-2 text-sm text-background/70">
-                  <li>
-                    <a
-                      href="https://renovaclinicb.com.br"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="hover:text-background transition-colors"
-                    >
-                      Site Oficial
-                    </a>
-                  </li>
-                  <li>
-                    <a
-                      href="https://instagram.com/renova.clinicb"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="hover:text-background transition-colors"
-                    >
-                      Instagram
-                    </a>
-                  </li>
-                  <li>
-                    <a
-                      href={whatsappLink}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="hover:text-background transition-colors"
-                    >
-                      Contato
-                    </a>
-                  </li>
-                </ul>
-              </div>
-              <div>
-                <h4 className="font-semibold mb-4">Horário</h4>
-                <p className="text-sm text-background/70">
-                  Segunda a Sábado
-                  <br />
-                  09:00 - 18:00
-                </p>
-              </div>
-            </div>
-
-            <div className="border-t border-background/20 pt-8 text-center text-sm text-background/70">
-              <p>© 2024 Renova Clinic. Todos os direitos reservados.</p>
-            </div>
-          </div>
-        </div>
-      </footer>
+        <section className={styles.contact} aria-labelledby="contact-title">
+          <h2 id="contact-title">Seu momento de cuidado</h2>
+          <p>Converse com a gente e agende sua avaliação.</p>
+          <a href={whatsapp} target="_blank" rel="noopener noreferrer" className={bio.primaryButton} onClick={trackContact}>Agendar minha avaliação</a>
+        </section>
+        <footer className={styles.footer}>
+          <nav className={bio.socialLinks} aria-label="Redes sociais e localização">
+            <a href="https://instagram.com/renova.clinicb" target="_blank" rel="noopener noreferrer"><span className={`${bio.brandIcon} ${bio.instagram}`} aria-hidden="true" />Instagram</a>
+            <a href="https://maps.app.goo.gl/RknWxf9cmr4a1E8D7" target="_blank" rel="noopener noreferrer"><MapPinPen aria-hidden="true" />Localização</a>
+          </nav>
+          <Link href="/linkbio" className={styles.backLink}>Voltar ao início</Link>
+          <p className={bio.copyright}>© {new Date().getFullYear()} Renova Clinic</p>
+        </footer>
+      </div>
     </main>
   );
 }

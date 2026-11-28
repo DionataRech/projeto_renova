@@ -55,6 +55,17 @@ export default function LinkBioPage() {
 
         <nav aria-labelledby="explore-title" className={styles.explore}>
           <h2 id="explore-title" className={styles.sectionTitle}>Conheça a Renova</h2>
+          <Link href="/feedback" className={styles.card}>
+            <span className={styles.thumbnail}>
+              <Image src="/images/linkbio/depoimentos.webp" alt="" fill sizes="(max-width: 680px) 32vw, 200px" />
+              <span className={styles.playIcon}><Play aria-hidden="true" fill="currentColor" /></span>
+            </span>
+            <span className={styles.cardCopy}>
+              <span className={styles.cardTitle}>Depoimentos</span>
+              <span className={styles.cardDescription}>Veja os depoimentos</span>
+            </span>
+          </Link>
+
           <Link href="/" className={styles.card}>
             <span className={styles.thumbnail}>
               <Image src="/images/linkbio/tratamentos.webp" alt="" fill sizes="(max-width: 680px) 32vw, 200px" />
@@ -74,17 +85,6 @@ export default function LinkBioPage() {
               <span className={styles.cardDescription}>Nosso site completo, em breve</span>
             </span>
           </div>
-
-          <Link href="/feedback" className={styles.card}>
-            <span className={styles.thumbnail}>
-              <Image src="/images/linkbio/depoimentos.webp" alt="" fill sizes="(max-width: 680px) 32vw, 200px" />
-              <span className={styles.playIcon}><Play aria-hidden="true" fill="currentColor" /></span>
-            </span>
-            <span className={styles.cardCopy}>
-              <span className={styles.cardTitle}>O que nossas clientes dizem</span>
-              <span className={styles.cardDescription}>Veja os depoimentos</span>
-            </span>
-          </Link>
         </nav>
 
         <section className={styles.reviews} aria-labelledby="reviews-title">

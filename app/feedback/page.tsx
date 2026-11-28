@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ChevronLeft, ChevronRight, MapPinPen, Play, Star, X } from "lucide-react";
 import * as Dialog from "@radix-ui/react-dialog";
+import useEmblaCarousel from "embla-carousel-react";
 import { RenovaLogo } from "@/components/brand/renova-logo";
 import bio from "../linkbio/page.module.css";
 import styles from "./page.module.css";
@@ -19,81 +20,130 @@ const reviews = [
   { author: "Berenice Taques", initials: "BT", text: "Clinica maravilhosaaaa...atendimento espetacular...super indico !!" },
 ];
 
-function Carousel({ children, label, video = false, onNavigate }: {
+function Carousel({ children, label, video = false, onNavigate, selectedIndex }: {
   children: ReactNode;
   label: string;
   video?: boolean;
   onNavigate?: () => void;
+  selectedIndex?: number | null;
 }) {
-  const viewport = useRef<HTMLDivElement>(null);
+  const [viewport, api] = useEmblaCarousel({ loop: true, align: 'center', duration: 28 });
   const active = useRef(0);
   const [activeIndex, setActiveIndex] = useState(0);
   const slides = Children.toArray(children);
 
-  function center(index: number, behavior: ScrollBehavior = 'smooth') {
-    const element = viewport.current;
-    const slide = element?.children[index] as HTMLElement | undefined;
-    if (!element || !slide) return;
-    if (index !== active.current) onNavigate?.();
-    element.scrollTo({
-      left: slide.offsetLeft + slide.offsetWidth / 2 - element.clientWidth / 2,
-      behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : behavior,
-    });
-  }
-
-  function checkCenter() {
-    const element = viewport.current;
-    if (!element) return;
-    const middle = element.scrollLeft + element.clientWidth / 2;
-    let closest = 0;
-    let distance = Infinity;
-    Array.from(element.children).forEach((child, index) => {
-      const slide = child as HTMLElement;
-      const difference = Math.abs(slide.offsetLeft + slide.offsetWidth / 2 - middle);
-      if (difference < distance) { closest = index; distance = difference; }
-    });
-    if (closest !== active.current) {
-      active.current = closest;
-      setActiveIndex(closest);
-      onNavigate?.();
-    }
-  }
+  useEffect(() => {
+    if (!api) return;
+    const sync = () => {
+      const index = api.selectedScrollSnap();
+      setActiveIndex(index);
+      if (active.current !== index) {
+        active.current = index;
+        onNavigate?.();
+      }
+    };
+    sync();
+    api.on('select', sync).on('reInit', sync);
+    return () => { api.off('select', sync).off('reInit', sync); };
+  }, [api, onNavigate]);
 
   useEffect(() => {
-    const element = viewport.current;
-    if (!element) return;
-    const observer = new ResizeObserver(() => center(active.current, 'instant'));
-    observer.observe(element);
-    return () => observer.disconnect();
-  }, []);
+    if (selectedIndex != null) api?.scrollTo(selectedIndex, true);
+  }, [api, selectedIndex]);
 
   function move(direction: number) {
-    center(Math.max(0, Math.min(slides.length - 1, active.current + direction)));
+    onNavigate?.();
+    const jump = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (direction < 0) api?.scrollPrev(jump);
+    else api?.scrollNext(jump);
   }
 
   return (
     <div className={`${styles.carousel} ${video ? styles.videoCarousel : ''}`}>
       <div ref={viewport} className={styles.carouselViewport} role="region" aria-roledescription="carrossel"
-        aria-label={label} tabIndex={0} onScroll={checkCenter} onKeyDown={(event) => {
+        aria-label={label} tabIndex={0} onKeyDown={(event) => {
           if (event.target !== event.currentTarget) return;
           if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
             event.preventDefault();
             move(event.key === 'ArrowLeft' ? -1 : 1);
           }
         }}>
-        {slides.map((child, index) => (
-          <div key={index} className={styles.slide} data-active={index === activeIndex}
-            role="group" aria-roledescription="item" aria-label={`${index + 1} de ${slides.length}`}
-            onClick={() => { if (index !== active.current) center(index); }}>
-            <div inert={index !== activeIndex}>{child}</div>
-          </div>
-        ))}
+        <div className={styles.carouselTrack}>
+          {slides.map((child, index) => (
+            <div key={index} className={styles.slide} data-active={index === activeIndex}
+              role="group" aria-roledescription="item" aria-label={`${index + 1} de ${slides.length}`}
+              onClick={() => {
+                if (index !== active.current) api?.scrollTo(index, window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+              }}>
+              <div className={styles.slideContent} inert={index !== activeIndex}>{child}</div>
+            </div>
+          ))}
+        </div>
       </div>
-      <button type="button" className={`${styles.carouselArrow} ${styles.previous}`} disabled={activeIndex === 0}
+      <button type="button" className={`${styles.carouselArrow} ${styles.previous}`} disabled={!api}
         aria-label={`Anterior: ${label}`} onClick={() => move(-1)}><ChevronLeft aria-hidden="true" /></button>
-      <button type="button" className={`${styles.carouselArrow} ${styles.next}`} disabled={activeIndex === slides.length - 1}
+      <button type="button" className={`${styles.carouselArrow} ${styles.next}`} disabled={!api}
         aria-label={`Próximo: ${label}`} onClick={() => move(1)}><ChevronRight aria-hidden="true" /></button>
     </div>
+  );
+}
+
+function MessageViewer({ initialIndex, onSelect, returnFocus }: {
+  initialIndex: number;
+  onSelect: (index: number) => void;
+  returnFocus: () => void;
+}) {
+  const start = useRef(initialIndex);
+  const [viewport, api] = useEmblaCarousel({ loop: true, align: 'center', startIndex: start.current, duration: 26 });
+  const [index, setIndex] = useState(initialIndex);
+
+  useEffect(() => {
+    if (!api) return;
+    const sync = () => {
+      const current = api.selectedScrollSnap();
+      setIndex(current);
+      onSelect(current);
+    };
+    sync();
+    api.on('select', sync).on('reInit', sync);
+    return () => { api.off('select', sync).off('reInit', sync); };
+  }, [api, onSelect]);
+
+  function move(direction: number) {
+    const jump = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (direction < 0) api?.scrollPrev(jump);
+    else api?.scrollNext(jump);
+  }
+
+  return (
+    <Dialog.Content className={styles.messageDialog} onCloseAutoFocus={(event) => {
+      event.preventDefault();
+      returnFocus();
+    }} onKeyDown={(event) => {
+      if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+        event.preventDefault();
+        move(event.key === 'ArrowLeft' ? -1 : 1);
+      }
+    }}>
+      <Dialog.Title className={styles.dialogTitle}>Mensagem de uma cliente</Dialog.Title>
+      <Dialog.Description className={styles.dialogDescription}>Depoimento compartilhado com a Renova Clinic.</Dialog.Description>
+      <div className={styles.viewerCarousel}>
+        <div ref={viewport} className={styles.viewerViewport} role="region" aria-roledescription="carrossel" aria-label="Mensagens ampliadas">
+          <div className={styles.viewerTrack}>
+            {messages.map((src, item) => (
+              <div key={src} className={styles.viewerSlide} role="group" aria-label={`Mensagem ${item + 1} de ${messages.length}`} aria-hidden={item !== index}>
+                <Image src={src} alt={`Mensagem ${item + 1} ampliada`} draggable={false}
+                  width={1200} height={1000} sizes="(max-width: 760px) 90vw, 700px" className={styles.enlargedImage} />
+              </div>
+            ))}
+          </div>
+        </div>
+        <button type="button" className={`${styles.carouselArrow} ${styles.previous}`} aria-label="Mensagem anterior" onClick={() => move(-1)}><ChevronLeft aria-hidden="true" /></button>
+        <button type="button" className={`${styles.carouselArrow} ${styles.next}`} aria-label="Próxima mensagem" onClick={() => move(1)}><ChevronRight aria-hidden="true" /></button>
+      </div>
+      <p className={styles.viewerCount} aria-live="polite">{index + 1} de {messages.length}</p>
+      <Dialog.Close className={styles.closeButton} aria-label="Fechar mensagem"><X aria-hidden="true" /></Dialog.Close>
+    </Dialog.Content>
   );
 }
 
@@ -150,7 +200,7 @@ export default function FeedbackPage() {
           <h2 id="message-title" className={styles.srOnly}>Mensagens</h2>
           <p className={styles.amplifyHint}>Toque para ampliar.</p>
           <Dialog.Root open={selectedMessage !== null} onOpenChange={(open) => { if (!open) setSelectedMessage(null); }}>
-            <Carousel label="Mensagens das clientes" onNavigate={() => setActiveVideo(null)}>
+            <Carousel label="Mensagens das clientes" selectedIndex={selectedMessage} onNavigate={() => setActiveVideo(null)}>
               {messages.map((src, index) => (
                   <button key={src} ref={(node) => { messageButtons.current[index] = node; }} type="button" className={styles.messageCard}
                     onClick={() => { lastMessage.current = index; setActiveVideo(null); setSelectedMessage(index); }}
@@ -162,16 +212,10 @@ export default function FeedbackPage() {
             </Carousel>
             <Dialog.Portal>
               <Dialog.Overlay className={styles.overlay} />
-              <Dialog.Content className={styles.messageDialog} onCloseAutoFocus={(event) => {
-                event.preventDefault();
-                messageButtons.current[lastMessage.current]?.focus();
-              }}>
-                <Dialog.Title className={styles.dialogTitle}>Mensagem de uma cliente</Dialog.Title>
-                <Dialog.Description className={styles.dialogDescription}>Depoimento compartilhado com a Renova Clinic.</Dialog.Description>
-                {selectedMessage !== null && <Image src={messages[selectedMessage]} alt={`Mensagem ${selectedMessage + 1} ampliada`}
-                  width={1200} height={1000} sizes="(max-width: 760px) 90vw, 700px" className={styles.enlargedImage} />}
-                <Dialog.Close className={styles.closeButton} aria-label="Fechar mensagem"><X aria-hidden="true" /></Dialog.Close>
-              </Dialog.Content>
+              {selectedMessage !== null && <MessageViewer initialIndex={selectedMessage}
+                onSelect={(index) => { lastMessage.current = index; setSelectedMessage(index); }}
+                returnFocus={() => messageButtons.current[lastMessage.current]?.focus()} />}
+
             </Dialog.Portal>
           </Dialog.Root>
         </section>

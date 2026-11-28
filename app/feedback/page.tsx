@@ -1,9 +1,9 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { MapPinPen, Play, Star, X } from "lucide-react";
+import { ChevronLeft, ChevronRight, MapPinPen, Play, Star, X } from "lucide-react";
 import * as Dialog from "@radix-ui/react-dialog";
 import bio from "../linkbio/page.module.css";
 import styles from "./page.module.css";
@@ -18,12 +18,75 @@ const reviews = [
   { author: "Berenice Taques", initials: "BT", text: "Clinica maravilhosaaaa...atendimento espetacular...super indico !!" },
 ];
 
+function Carousel({ children, label, video = false, onNavigate }: {
+  children: ReactNode;
+  label: string;
+  video?: boolean;
+  onNavigate?: () => void;
+}) {
+  const viewport = useRef<HTMLDivElement>(null);
+  const [edges, setEdges] = useState({ previous: false, next: false });
+
+  function checkEdges() {
+    const element = viewport.current;
+    if (!element) return;
+    setEdges({ previous: element.scrollLeft > 4, next: element.scrollLeft < element.scrollWidth - element.clientWidth - 4 });
+  }
+
+  useEffect(() => {
+    const element = viewport.current;
+    if (!element) return;
+    const observer = new ResizeObserver(checkEdges);
+    observer.observe(element);
+    checkEdges();
+    return () => observer.disconnect();
+  }, []);
+
+  function move(direction: number) {
+    const element = viewport.current;
+    if (!element) return;
+    onNavigate?.();
+    const cardWidth = element.firstElementChild?.getBoundingClientRect().width ?? element.clientWidth;
+    const gap = parseFloat(getComputedStyle(element).columnGap) || 0;
+    element.scrollBy({ left: direction * (cardWidth + gap), behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
+  }
+
+  function handleScroll() {
+    checkEdges();
+    const element = viewport.current;
+    const playingCard = element?.querySelector('video')?.closest('article');
+    if (element && playingCard) {
+      const frame = element.getBoundingClientRect();
+      const card = playingCard.getBoundingClientRect();
+      const visible = Math.max(0, Math.min(frame.right, card.right) - Math.max(frame.left, card.left));
+      if (visible < card.width / 2) onNavigate?.();
+    }
+  }
+
+  return (
+    <div className={`${styles.carousel} ${video ? styles.videoCarousel : ''}`}>
+      <div ref={viewport} className={styles.carouselViewport} role="region" aria-roledescription="carrossel"
+        aria-label={label} tabIndex={0} onScroll={handleScroll} onKeyDown={(event) => {
+          if (event.target !== event.currentTarget) return;
+          if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+            event.preventDefault();
+            move(event.key === 'ArrowLeft' ? -1 : 1);
+          }
+        }}>
+        {children}
+      </div>
+      <button type="button" className={`${styles.carouselArrow} ${styles.previous}`} disabled={!edges.previous}
+        aria-label={`Anterior: ${label}`} onClick={() => move(-1)}><ChevronLeft aria-hidden="true" /></button>
+      <button type="button" className={`${styles.carouselArrow} ${styles.next}`} disabled={!edges.next}
+        aria-label={`Próximo: ${label}`} onClick={() => move(1)}><ChevronRight aria-hidden="true" /></button>
+    </div>
+  );
+}
+
 export default function FeedbackPage() {
-  const [showAll, setShowAll] = useState(false);
   const [activeVideo, setActiveVideo] = useState<string | null>(null);
   const [failedVideo, setFailedVideo] = useState<string | null>(null);
   const [selectedMessage, setSelectedMessage] = useState<number | null>(null);
-  const gallery = useRef<HTMLDivElement>(null);
   const messageButtons = useRef<(HTMLButtonElement | null)[]>([]);
   const lastMessage = useRef(0);
 
@@ -35,26 +98,20 @@ export default function FeedbackPage() {
   return (
     <main className={`${bio.page} ${styles.page}`}>
       <div className={styles.container}>
-        <Link href="/linkbio" className={styles.backLink}>Voltar ao início</Link>
         <header className={styles.header}>
-          <div className={`${bio.header} ${styles.brand}`}>
+          <Link href="/linkbio" className={`${bio.header} ${styles.brand}`} aria-label="Renova Clinic: voltar ao início">
             <Image src="/images/logotipo.jpeg" alt="Renova Clinic" width={1024} height={423}
               priority sizes="(max-width: 680px) 87vw, 555px" className={bio.logo} />
-          </div>
-          <h1>Depoimentos</h1>
-          <p>O que nossas clientes contam sobre a Renova.</p>
-          <nav className={styles.sectionNav} aria-label="Depoimentos por formato">
-            <a href="#videos">Vídeos</a><a href="#mensagens">Mensagens</a><a href="#avaliacoes">Google</a>
-          </nav>
+          </Link>
+          <h1 className={styles.srOnly}>Depoimentos</h1>
         </header>
 
         <section id="videos" className={styles.section} aria-labelledby="video-title">
           <div className={styles.sectionHeading}>
-            <h2 id="video-title">Em vídeo</h2>
-            <p>Histórias contadas por quem já esteve aqui.</p>
+            <h2 id="video-title">Vídeos</h2>
           </div>
-          <div className={styles.videoGrid}>
-            {(showAll ? videos : videos.slice(0, 3)).map((id, index) => (
+          <Carousel label="Vídeos das clientes" video onNavigate={() => setActiveVideo(null)}>
+            {videos.map((id, index) => (
               <article className={styles.videoCard} key={id}>
                 <div className={styles.videoFrame}>
                   {activeVideo === id && failedVideo !== id ? (
@@ -67,7 +124,7 @@ export default function FeedbackPage() {
                     <button type="button" className={styles.videoPreview} aria-label={`Reproduzir depoimento ${index + 1}`}
                       onClick={() => { setFailedVideo(null); setActiveVideo(id); }}>
                       <Image src={`/images/feedback/${id}.webp`} alt="" fill
-                        sizes="(max-width: 560px) 88vw, (max-width: 850px) 45vw, 320px" />
+                        sizes="(max-width: 560px) 216px, 244px" />
                       <span className={styles.playButton}><Play aria-hidden="true" fill="currentColor" /></span>
                       <span className={styles.watchLabel}>Assistir depoimento</span>
                     </button>
@@ -79,32 +136,26 @@ export default function FeedbackPage() {
                 </a>
               </article>
             ))}
-          </div>
-          <div className={styles.centered}>
-            <button className={bio.outlineButton} type="button" aria-expanded={showAll}
-              onClick={() => { setShowAll(!showAll); if (showAll && activeVideo && videos.indexOf(activeVideo) > 2) setActiveVideo(null); }}>
-              {showAll ? "Mostrar menos" : "Ver mais vídeos"}
-            </button>
-          </div>
+          </Carousel>
         </section>
 
         <section id="mensagens" className={styles.section} aria-labelledby="message-title">
           <div className={styles.sectionHeading}>
             <h2 id="message-title">Mensagens</h2>
-            <p>Carinho que chega depois do atendimento. Toque para ampliar.</p>
+            <p>Toque para ampliar.</p>
           </div>
           <Dialog.Root open={selectedMessage !== null} onOpenChange={(open) => { if (!open) setSelectedMessage(null); }}>
-            <div className={styles.messageGallery} ref={gallery} tabIndex={0} role="region" aria-label="Mensagens das clientes">
+            <Carousel label="Mensagens das clientes" onNavigate={() => setActiveVideo(null)}>
               {messages.map((src, index) => (
                   <button key={src} ref={(node) => { messageButtons.current[index] = node; }} type="button" className={styles.messageCard}
                     onClick={() => { lastMessage.current = index; setActiveVideo(null); setSelectedMessage(index); }}
                     aria-haspopup="dialog" aria-label={`Ampliar mensagem ${index + 1}`}>
                     <span className={styles.messageImage}><Image src={src} alt={`Mensagem de uma cliente da Renova, ${index + 1}`} fill
-                      sizes="(max-width: 560px) 80vw, (max-width: 850px) 40vw, 310px" /></span>
+                      sizes="(max-width: 560px) 220px, 250px" /></span>
                     <span className={styles.enlargeLabel}>Ampliar mensagem</span>
                   </button>
               ))}
-            </div>
+            </Carousel>
             <Dialog.Portal>
               <Dialog.Overlay className={styles.overlay} />
               <Dialog.Content className={styles.messageDialog} onCloseAutoFocus={(event) => {
@@ -119,10 +170,6 @@ export default function FeedbackPage() {
               </Dialog.Content>
             </Dialog.Portal>
           </Dialog.Root>
-          <div className={styles.galleryControls}>
-            <button type="button" onClick={() => gallery.current?.scrollBy({ left: -gallery.current.clientWidth * .85, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' })}>Anterior</button>
-            <button type="button" onClick={() => gallery.current?.scrollBy({ left: gallery.current.clientWidth * .85, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' })}>Próxima</button>
-          </div>
         </section>
 
         <section id="avaliacoes" className={styles.section} aria-labelledby="review-title">
@@ -161,8 +208,7 @@ export default function FeedbackPage() {
             <a href="https://instagram.com/renova.clinicb" target="_blank" rel="noopener noreferrer"><span className={`${bio.brandIcon} ${bio.instagram}`} aria-hidden="true" />Instagram</a>
             <a href="https://maps.app.goo.gl/RknWxf9cmr4a1E8D7" target="_blank" rel="noopener noreferrer"><MapPinPen aria-hidden="true" />Localização</a>
           </nav>
-          <Link href="/linkbio" className={styles.backLink}>Voltar ao início</Link>
-          <p className={bio.copyright}>© {new Date().getFullYear()} Renova Clinic</p>
+            <p className={bio.copyright}>© {new Date().getFullYear()} Renova Clinic</p>
         </footer>
       </div>
     </main>

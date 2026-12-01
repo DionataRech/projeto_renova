@@ -105,7 +105,8 @@
 .reelControls button:focus-visible { outline: 3px solid #d8b65c; outline-offset: 2px; }
 .reel figcaption { padding-top: 10px; font-size: 14px; }
 .reel figcaption a { display: inline-flex; align-items: center; min-height: 44px; color: #31533c; text-underline-offset: 4px; }
-.page .evaluationCaption { margin: 2px 0 0; font-size: 16px; }
+.page .evaluationHeading { max-width: 580px; margin: 0 auto 26px; font-size: clamp(28px,4vw,38px); line-height: 1.2; }
+.weightMedia { align-self: stretch; min-width: 0; margin: 0 -14px 20px; }
 .cardMedia { padding: 0 12px; }
 .premiumMedia { align-self: stretch; margin: 0 0 20px; }
 .premiumMedia .reel { width: min(100%,210px); }

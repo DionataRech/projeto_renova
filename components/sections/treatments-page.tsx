@@ -23,12 +23,13 @@ const procedures = [
 
 export function TreatmentsPage() {
   const localizedMedia = useRef<HTMLDivElement>(null);
+  const weightMedia = useRef<HTMLDivElement>(null);
   return (
     <TreatmentShell>
       <h1 className="sr-only">Tratamentos corporais da Renova Clinic</h1>
       <section className={styles.evaluationIntro} aria-label="Antes de escolher um tratamento">
+        <h2 className={styles.evaluationHeading}>Antes de escolher seu tratamento,<br /> comece pela avaliação.</h2>
         <ClinicReel id="DUmOOliCTKi" title="3 motivos para não pular a avaliação" autoPlay />
-        <p className={styles.evaluationCaption}>3 motivos para não pular a avaliação.</p>
       </section>
 
       <section className={styles.treatmentGrid} aria-label="Principais tratamentos corporais">
@@ -55,6 +56,14 @@ export function TreatmentsPage() {
               <span className={styles.categoryIcon}><Icon aria-hidden="true" strokeWidth={1.3} /></span>
               <h2>{title}</h2>
               <p>{premium ? "5 motivos para escolher a crio harmonização." : text}</p>
+              {!premium && <div ref={weightMedia} className={styles.weightMedia}>
+                <FocusCarousel label="Perda de peso" video width="min(280px, 72vw)"
+                  onNavigate={() => weightMedia.current?.querySelectorAll("video").forEach(video => video.pause())}>
+                  <ClinicReel id="DWMIeZJANoA" title="S.O.S Emagrece" />
+                  <ClinicReel id="DeQGB7sp7Xf" title="S.O.S Emagrece: conheça o programa" />
+                  <ClinicReel id="Df5rCrYprkA" title="Afina em 30 dias" />
+                </FocusCarousel>
+              </div>}
               {premium && <div className={styles.premiumMedia}><ClinicReel id="DToR7VRCTLD" title="5 motivos para escolher a crio harmonização" /></div>}
               <TreatmentContact treatment={topic} placement={`central_${placement}`} outline>Saiba mais</TreatmentContact>
             </div>

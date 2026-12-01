@@ -8,10 +8,10 @@ import { TreatmentShell, TreatmentContact } from "@/components/brand/treatment-s
 import styles from "@/components/brand/treatments.module.css";
 
 const protocols = [
-  { title: "Criolipólise", icon: Sparkles, headline: "Aquela gordura que insiste em ficar merece um cuidado direcionado.", text: "Conheça nossa abordagem para gordura localizada e veja os registros de antes e depois.", topic: "criolipólise para gordura localizada", placement: "criolipolise", action: "Quero conhecer a criolipólise", media: [{ id: "DUtrfUUkt66", title: "Criolipólise: gordura localizada" }, { id: "DUbpua_kkIN", title: "Criolipólise: conheça o tratamento" }] },
-  { title: "Afina em 30 dias", icon: Heart, headline: "30 dias para colocar seu cuidado em movimento.", text: "Um programa de curta duração para quem quer começar uma rotina de cuidado com foco no emagrecimento.", topic: "Afina em 30 dias", placement: "afina", action: "Quero conhecer o Afina", media: [{ id: "Df5rCrYprkA", title: "Afina em 30 dias" }] },
-  { title: "S.O.S Emagrece", icon: Heart, headline: "Seu emagrecimento com acompanhamento em cada etapa.", text: "Um programa completo, com acompanhamento semanal para apoiar seu processo e seus objetivos.", topic: "S.O.S Emagrece", placement: "sos", action: "Quero conhecer o S.O.S", media: [{ id: "DWMIeZJANoA", title: "S.O.S Emagrece" }, { id: "DeQGB7sp7Xf", title: "S.O.S Emagrece: conheça o programa" }] },
-  { title: "Crio harmonização", icon: Gem, headline: "Um olhar completo para o seu contorno corporal.", text: "Nossa proposta premium reúne cuidados para gordura localizada e firmeza, com um plano definido na avaliação.", topic: "crio harmonização", placement: "crio_harmonizacao", action: "Quero conhecer a crio harmonização", premium: true, media: [{ id: "DToR7VRCTLD", title: "5 motivos para escolher a crio harmonização" }] },
+  { title: "Criolipólise", icon: Sparkles, headline: "Elimine a gordura chata que é incapaz de sair mesmo fazendo dieta e academia.", text: "Conheça nossa abordagem para gordura localizada e veja os registros de antes e depois.", topic: "criolipólise para gordura localizada", placement: "criolipolise", action: "Quero conhecer a criolipólise", media: [{ id: "DUtrfUUkt66", title: "Criolipólise: gordura localizada" }, { id: "DUbpua_kkIN", title: "Criolipólise: conheça o tratamento" }] },
+  { title: "Afina em 30 dias", icon: Heart, headline: "Protocolo curto com resultados rápidos para perda de peso.", text: "Um programa de curta duração para quem quer começar uma rotina de cuidado com foco no emagrecimento.", topic: "Afina em 30 dias", placement: "afina", action: "Quero conhecer o Afina", media: [{ id: "Df5rCrYprkA", title: "Afina em 30 dias" }] },
+  { title: "S.O.S Emagrece", icon: Heart, headline: "Protocolo de emagrecimento completo com acompanhamento semanal.", text: "Um programa completo, com acompanhamento semanal para apoiar seu processo e seus objetivos.", topic: "S.O.S Emagrece", placement: "sos", action: "Quero conhecer o S.O.S", media: [{ id: "DWMIeZJANoA", title: "S.O.S Emagrece" }, { id: "DeQGB7sp7Xf", title: "S.O.S Emagrece: conheça o programa" }] },
+  { title: "Crio harmonização", icon: Gem, headline: "Protocolo completo: trata a gordura, flacidez, diástase, peso e desintoxica.", text: "Nossa proposta premium reúne cuidados para gordura localizada e firmeza, com um plano definido na avaliação.", topic: "crio harmonização", placement: "crio_harmonizacao", action: "Quero conhecer a crio harmonização", premium: true, media: [{ id: "DToR7VRCTLD", title: "5 motivos para escolher a crio harmonização" }] },
   { title: "Diástase PH", icon: Activity, headline: "Seu abdômen merece um cuidado pensado para você.", text: "Acompanhe as cinco etapas deste atendimento e conheça o protocolo na avaliação.", topic: "Diástase PH", placement: "diastase_ph", action: "Quero conhecer a Diástase PH", media: [
     { id: "Dak9UbeRH97", title: "Diástase PH: parte 1", part: 1 },
     { id: "DaqddlFtkyx", title: "Diástase PH: parte 2", part: 2 },
@@ -19,7 +19,7 @@ const protocols = [
     { id: "DcjYY3ph0Zj", title: "Diástase PH: parte 4", part: 4 },
     { id: "DdKBpYRNoNs", title: "Diástase PH: parte 5", part: 5 },
   ] },
-  { title: "Drenagem 3 MH", icon: Waves, headline: "Uma pausa para cuidar do corpo e se sentir mais leve.", text: "Veja como é uma sessão da nossa drenagem corporal e converse com a equipe sobre o cuidado indicado para você.", topic: "Drenagem 3 MH", placement: "drenagem", action: "Quero conhecer a drenagem", media: [{ id: "C8XxVJLSY27", title: "Drenagem 3 MH: conheça a sessão" }] },
+  { title: "Drenagem 3 MH", icon: Waves, headline: "Vamos desintoxicar e de quebra eliminar até 3 kg em uma única sessão?", text: "Veja como é uma sessão da nossa drenagem corporal e converse com a equipe sobre o cuidado indicado para você.", topic: "Drenagem 3 MH", placement: "drenagem", action: "Quero conhecer a drenagem", media: [{ id: "C8XxVJLSY27", title: "Drenagem 3 MH: conheça a sessão" }] },
 ];
 
 const procedures = [
@@ -45,7 +45,7 @@ export function TreatmentsPage() {
               <span className={styles.categoryIcon}><Icon aria-hidden="true" strokeWidth={1.3} /></span>
               <h2>{title}</h2>
               <p className={styles.protocolHeadline}>{headline}</p>
-              <p>{text}</p>
+              {placement === "diastase_ph" && <p>{text}</p>}
             </div>
             <div className={styles.cardMedia}>
               {media.length > 1 ? <FocusCarousel label={title} video width="min(280px, 72vw)">

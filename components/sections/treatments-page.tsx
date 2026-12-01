@@ -19,10 +19,10 @@ const protocols = [
     { id: "DcjYY3ph0Zj", title: "Diástase PH: parte 4", part: 4 },
     { id: "DdKBpYRNoNs", title: "Diástase PH: parte 5", part: 5 },
   ] },
+  { title: "Drenagem 3 MH", icon: Waves, headline: "Uma pausa para cuidar do corpo e se sentir mais leve.", text: "Veja como é uma sessão da nossa drenagem corporal e converse com a equipe sobre o cuidado indicado para você.", topic: "Drenagem 3 MH", placement: "drenagem", action: "Quero conhecer a drenagem", media: [{ id: "C8XxVJLSY27", title: "Drenagem 3 MH: conheça a sessão" }] },
 ];
 
 const procedures = [
-  { title: "Drenagem 3 MH", icon: Waves, text: "Uma pausa para cuidar do corpo e se sentir mais leve.", topic: "Drenagem 3 MH", placement: "drenagem" },
   { title: "3S", icon: Zap, text: "Eletroestimulação muscular para o cuidado corporal.", topic: "3S com eletroestimulação muscular", placement: "3s" },
   { title: "Pump de bumbum", icon: Sparkles, text: "Cuidado direcionado à região dos glúteos.", topic: "pump de bumbum", placement: "pump" },
   { title: "Enzimas", icon: Droplets, text: "Aplicações de enzimas, mediante avaliação.", topic: "aplicações de enzimas", placement: "enzimas" },

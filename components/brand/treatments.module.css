@@ -103,8 +103,6 @@
 .reelControls button { width: 44px; height: 44px; display: grid; place-items: center; border: 1px solid #ffffff80; border-radius: 50%; background: #183b2bd9; color: #fff; cursor: pointer; }
 .reelControls svg { width: 19px; height: 19px; }
 .reelControls button:focus-visible { outline: 3px solid #d8b65c; outline-offset: 2px; }
-.reel figcaption { padding-top: 10px; font-size: 14px; }
-.reel figcaption a { display: inline-flex; align-items: center; min-height: 44px; color: #31533c; text-underline-offset: 4px; }
 .page .evaluationHeading { max-width: 580px; margin: 0 auto 26px; font-size: clamp(28px,4vw,38px); line-height: 1.2; }
 .weightMedia { align-self: stretch; min-width: 0; margin: 0 -14px 20px; }
 .cardMedia { padding: 0 12px; }
@@ -112,3 +110,11 @@
 .premiumMedia .reel { width: min(100%,210px); }
 .featuredCard .cardBody { flex: initial; }
 .featuredCard .cardBody:last-child { margin-top: auto; }
+
+.protocolGrid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 24px; }
+.protocolGrid .cardBody { flex: initial; padding-bottom: 12px; }
+.protocolGrid .cardBody p { margin-bottom: 14px; }
+.page .protocolHeadline { color: #31533c; font-family: var(--font-linkbio-serif),Georgia,serif; font-size: 26px; line-height: 1.2; }
+.protocolActions { display: flex; align-items: flex-start; flex-direction: column; gap: 8px; padding: 24px 26px; margin-top: auto; }
+.detailLink { display: inline-flex; align-items: center; min-height: 44px; color: #31533c; font-size: 14px; text-underline-offset: 4px; }
+@media(max-width:680px) { .protocolGrid { grid-template-columns: 1fr; gap: 22px; } .protocolActions { padding: 22px 23px; } }

@@ -1,6 +1,5 @@
 "use client";
 
-import { useRef } from "react";
 import { ClinicReel } from "@/components/brand/clinic-reel";
 import { FocusCarousel } from "@/components/brand/focus-carousel";
 import Link from "next/link";
@@ -8,13 +7,15 @@ import { Gem, Heart, Waves, Activity, Zap, Sparkles, Droplets } from "lucide-rea
 import { TreatmentShell, TreatmentContact } from "@/components/brand/treatment-shell";
 import styles from "@/components/brand/treatments.module.css";
 
-const highlights = [
-  { title: "Perda de peso", icon: Heart, text: "Afina em 30 e S.O.S Emagrece. Conheça nossos programas e converse sobre seus objetivos.", topic: "perda de peso: Afina em 30 e S.O.S Emagrece", placement: "perda_de_peso" },
-  { title: "Crio harmonização", icon: Gem, text: "Uma proposta premium de cuidado corporal, com planejamento individual.", topic: "crio harmonização", placement: "crio_harmonizacao", premium: true },
+const protocols = [
+  { title: "Criolipólise", icon: Sparkles, headline: "Aquela gordura que insiste em ficar merece um cuidado direcionado.", text: "Conheça nossa abordagem para gordura localizada e veja os registros de antes e depois.", topic: "criolipólise para gordura localizada", placement: "criolipolise", action: "Quero conhecer a criolipólise", media: [{ id: "DUtrfUUkt66", title: "Criolipólise: gordura localizada" }, { id: "DUbpua_kkIN", title: "Criolipólise: conheça o tratamento" }] },
+  { title: "Afina em 30 dias", icon: Heart, headline: "30 dias para colocar seu cuidado em movimento.", text: "Um programa de curta duração para quem quer começar uma rotina de cuidado com foco no emagrecimento.", topic: "Afina em 30 dias", placement: "afina", action: "Quero conhecer o Afina", media: [{ id: "Df5rCrYprkA", title: "Afina em 30 dias" }] },
+  { title: "S.O.S Emagrece", icon: Heart, headline: "Seu emagrecimento com acompanhamento em cada etapa.", text: "Um programa completo, com acompanhamento semanal para apoiar seu processo e seus objetivos.", topic: "S.O.S Emagrece", placement: "sos", action: "Quero conhecer o S.O.S", media: [{ id: "DWMIeZJANoA", title: "S.O.S Emagrece" }, { id: "DeQGB7sp7Xf", title: "S.O.S Emagrece: conheça o programa" }] },
+  { title: "Crio harmonização", icon: Gem, headline: "Um olhar completo para o seu contorno corporal.", text: "Nossa proposta premium reúne cuidados para gordura localizada e firmeza, com um plano definido na avaliação.", topic: "crio harmonização", placement: "crio_harmonizacao", action: "Quero conhecer a crio harmonização", premium: true, media: [{ id: "DToR7VRCTLD", title: "5 motivos para escolher a crio harmonização" }] },
 ];
 
 const procedures = [
-  { title: "Drenagem", icon: Waves, text: "Sessões de drenagem corporal.", topic: "drenagem corporal", placement: "drenagem" },
+  { title: "Drenagem 3 MH", icon: Waves, text: "Uma pausa para cuidar do corpo e se sentir mais leve.", topic: "Drenagem 3 MH", placement: "drenagem" },
   { title: "3S", icon: Zap, text: "Eletroestimulação muscular para o cuidado corporal.", topic: "3S com eletroestimulação muscular", placement: "3s" },
   { title: "Pump de bumbum", icon: Sparkles, text: "Cuidado direcionado à região dos glúteos.", topic: "pump de bumbum", placement: "pump" },
   { title: "Enzimas", icon: Droplets, text: "Aplicações de enzimas, mediante avaliação.", topic: "aplicações de enzimas", placement: "enzimas" },
@@ -22,8 +23,6 @@ const procedures = [
 ];
 
 export function TreatmentsPage() {
-  const localizedMedia = useRef<HTMLDivElement>(null);
-  const weightMedia = useRef<HTMLDivElement>(null);
   return (
     <TreatmentShell>
       <h1 className="sr-only">Tratamentos corporais da Renova Clinic</h1>
@@ -32,40 +31,23 @@ export function TreatmentsPage() {
         <ClinicReel id="DUmOOliCTKi" title="3 motivos para não pular a avaliação" autoPlay />
       </section>
 
-      <section className={styles.treatmentGrid} aria-label="Principais tratamentos corporais">
-        <article className={`${styles.treatmentCard} ${styles.featuredCard}`}>
-          <div className={styles.cardBody}>
-            <h2>Gordura localizada</h2>
-            <p>Criolipólise: conheça o tratamento, os registros de atendimentos e a avaliação individual.</p>
-          </div>
-          <div ref={localizedMedia} className={styles.cardMedia}>
-            <FocusCarousel label="Gordura localizada" video width="min(280px, 72vw)"
-              onNavigate={() => localizedMedia.current?.querySelectorAll("video").forEach(video => video.pause())}>
-              <ClinicReel id="DUtrfUUkt66" title="Gordura localizada" />
-              <ClinicReel id="DUbpua_kkIN" title="Gordura localizada: conheça o tratamento" />
-              <ClinicReel id="DRxRBFMgN4J" title="Como é a aplicação da criolipólise" />
-            </FocusCarousel>
-          </div>
-          <div className={styles.cardBody}>
-            <Link href="/" className={styles.cardAction}>Conhecer a criolipólise</Link>
-          </div>
-        </article>
-        {highlights.map(({ title, icon: Icon, text, topic, placement, premium }) => (
+      <section className={styles.protocolGrid} aria-label="Protocolos da Renova">
+        {protocols.map(({ title, icon: Icon, headline, text, topic, placement, action, premium, media }) => (
           <article className={`${styles.treatmentCard} ${premium ? styles.premiumCard : ""}`} key={title}>
             <div className={styles.cardBody}>
               <span className={styles.categoryIcon}><Icon aria-hidden="true" strokeWidth={1.3} /></span>
               <h2>{title}</h2>
-              <p>{premium ? "5 motivos para escolher a crio harmonização." : text}</p>
-              {!premium && <div ref={weightMedia} className={styles.weightMedia}>
-                <FocusCarousel label="Perda de peso" video width="min(280px, 72vw)"
-                  onNavigate={() => weightMedia.current?.querySelectorAll("video").forEach(video => video.pause())}>
-                  <ClinicReel id="DWMIeZJANoA" title="S.O.S Emagrece" />
-                  <ClinicReel id="DeQGB7sp7Xf" title="S.O.S Emagrece: conheça o programa" />
-                  <ClinicReel id="Df5rCrYprkA" title="Afina em 30 dias" />
-                </FocusCarousel>
-              </div>}
-              {premium && <div className={styles.premiumMedia}><ClinicReel id="DToR7VRCTLD" title="5 motivos para escolher a crio harmonização" /></div>}
-              <TreatmentContact treatment={topic} placement={`central_${placement}`} outline>Saiba mais</TreatmentContact>
+              <p className={styles.protocolHeadline}>{headline}</p>
+              <p>{text}</p>
+            </div>
+            <div className={styles.cardMedia}>
+              {media.length > 1 ? <FocusCarousel label={title} video width="min(280px, 72vw)">
+                {media.map(reel => <ClinicReel key={reel.id} {...reel} />)}
+              </FocusCarousel> : <ClinicReel {...media[0]} />}
+            </div>
+            <div className={styles.protocolActions}>
+              <TreatmentContact treatment={topic} placement={`central_${placement}`} outline>{action}</TreatmentContact>
+              {placement === "criolipolise" && <Link href="/" className={styles.detailLink}>Ver detalhes e resultados</Link>}
             </div>
           </article>
         ))}

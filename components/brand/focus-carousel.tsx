@@ -1,9 +1,11 @@
 "use client";
 
-import { Children, useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { Children, createContext, useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import useEmblaCarousel from "embla-carousel-react";
 import styles from "./focus-carousel.module.css";
+
+export const CarouselSlideActive = createContext(true);
 
 export function FocusCarousel({ children, label, video = false, onNavigate, selectedIndex, width }: {
   children: ReactNode;
@@ -16,7 +18,8 @@ export function FocusCarousel({ children, label, video = false, onNavigate, sele
   const [viewport, api] = useEmblaCarousel({ loop: true, align: 'center', duration: 28 });
   const active = useRef(0);
   const [activeIndex, setActiveIndex] = useState(0);
-  const slides = Children.toArray(children);
+  const items = Children.toArray(children);
+  const slides = items.length === 2 ? [...items, ...items, ...items] : items;
 
   useEffect(() => {
     if (!api) return;
@@ -57,11 +60,13 @@ export function FocusCarousel({ children, label, video = false, onNavigate, sele
         <div className={styles.carouselTrack}>
           {slides.map((child, index) => (
             <div key={index} className={styles.slide} data-active={index === activeIndex}
-              role="group" aria-roledescription="item" aria-label={`${index + 1} de ${slides.length}`}
+              role="group" aria-roledescription="item" aria-label={`${index % items.length + 1} de ${items.length}`}
               onClick={() => {
                 if (index !== active.current) api?.scrollTo(index, window.matchMedia('(prefers-reduced-motion: reduce)').matches);
               }}>
-              <div className={styles.slideContent} inert={index !== activeIndex}>{child}</div>
+              <div className={styles.slideContent} inert={index !== activeIndex}>
+                <CarouselSlideActive.Provider value={index === activeIndex}>{child}</CarouselSlideActive.Provider>
+              </div>
             </div>
           ))}
         </div>

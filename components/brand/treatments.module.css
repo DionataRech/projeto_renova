@@ -118,3 +118,6 @@
 .protocolActions { display: flex; align-items: flex-start; flex-direction: column; gap: 8px; padding: 24px 26px; margin-top: auto; }
 .detailLink { display: inline-flex; align-items: center; min-height: 44px; color: #31533c; font-size: 14px; text-underline-offset: 4px; }
 @media(max-width:680px) { .protocolGrid { grid-template-columns: 1fr; gap: 22px; } .protocolActions { padding: 22px 23px; } }
+
+.protocolGrid > article:last-child:nth-child(odd) { grid-column: 1 / -1; }
+.reelPart { position: absolute; z-index: 1; top: 10px; left: 10px; padding: 6px 10px; border: 1px solid #ffffff80; border-radius: 5px; color: #fff; background: #183b2bd9; font-size: 14px; line-height: 1.3; pointer-events: none; }

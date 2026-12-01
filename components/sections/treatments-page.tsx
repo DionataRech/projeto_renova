@@ -12,6 +12,13 @@ const protocols = [
   { title: "Afina em 30 dias", icon: Heart, headline: "30 dias para colocar seu cuidado em movimento.", text: "Um programa de curta duração para quem quer começar uma rotina de cuidado com foco no emagrecimento.", topic: "Afina em 30 dias", placement: "afina", action: "Quero conhecer o Afina", media: [{ id: "Df5rCrYprkA", title: "Afina em 30 dias" }] },
   { title: "S.O.S Emagrece", icon: Heart, headline: "Seu emagrecimento com acompanhamento em cada etapa.", text: "Um programa completo, com acompanhamento semanal para apoiar seu processo e seus objetivos.", topic: "S.O.S Emagrece", placement: "sos", action: "Quero conhecer o S.O.S", media: [{ id: "DWMIeZJANoA", title: "S.O.S Emagrece" }, { id: "DeQGB7sp7Xf", title: "S.O.S Emagrece: conheça o programa" }] },
   { title: "Crio harmonização", icon: Gem, headline: "Um olhar completo para o seu contorno corporal.", text: "Nossa proposta premium reúne cuidados para gordura localizada e firmeza, com um plano definido na avaliação.", topic: "crio harmonização", placement: "crio_harmonizacao", action: "Quero conhecer a crio harmonização", premium: true, media: [{ id: "DToR7VRCTLD", title: "5 motivos para escolher a crio harmonização" }] },
+  { title: "Diástase PH", icon: Activity, headline: "Seu abdômen merece um cuidado pensado para você.", text: "Acompanhe as cinco etapas deste atendimento e conheça o protocolo na avaliação.", topic: "Diástase PH", placement: "diastase_ph", action: "Quero conhecer a Diástase PH", media: [
+    { id: "Dak9UbeRH97", title: "Diástase PH: parte 1", part: 1 },
+    { id: "DaqddlFtkyx", title: "Diástase PH: parte 2", part: 2 },
+    { id: "DcMoQqMvvyo", title: "Diástase PH: parte 3", part: 3 },
+    { id: "DcjYY3ph0Zj", title: "Diástase PH: parte 4", part: 4 },
+    { id: "DdKBpYRNoNs", title: "Diástase PH: parte 5", part: 5 },
+  ] },
 ];
 
 const procedures = [

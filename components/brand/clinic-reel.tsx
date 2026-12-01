@@ -30,7 +30,7 @@ function schedulePlayback() {
   });
 }
 
-export function ClinicReel({ id, title }: { id: string; title: string; autoPlay?: boolean }) {
+export function ClinicReel({ id, title, part }: { id: string; title: string; part?: number; autoPlay?: boolean }) {
   const video = useRef<HTMLVideoElement>(null);
   const entry = useRef<ReelEntry | null>(null);
   const active = useContext(CarouselSlideActive);
@@ -68,6 +68,7 @@ export function ClinicReel({ id, title }: { id: string; title: string; autoPlay?
   return (
     <figure className={styles.reel}>
       <div className={styles.reelFrame}>
+        {part && <span className={styles.reelPart} aria-hidden="true">Parte {part}</span>}
         <video ref={video} src={`/media/tratamentos/${id}.mp4`} poster={`/images/tratamentos/${id}.webp`}
           aria-label={title} muted={muted} loop playsInline preload="none"
           onPlay={() => setPaused(false)} onPause={() => setPaused(true)} onError={() => setFailed(true)} />

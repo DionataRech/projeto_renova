@@ -94,3 +94,20 @@
   .support { margin-top: 38px; }
   .resultImage { height: 215px; }
 }
+
+.evaluationIntro { margin: 8px auto 38px; text-align: center; }
+.reel { width: min(100%,270px); margin: 0 auto; }
+.reelFrame { position: relative; aspect-ratio: 9 / 16; border-radius: 10px; overflow: hidden; background: #e8ebe5; }
+.reelFrame video { display: block; width: 100%; height: 100%; object-fit: contain; }
+.reelControls { position: absolute; right: 9px; bottom: 10px; display: flex; gap: 6px; }
+.reelControls button { width: 44px; height: 44px; display: grid; place-items: center; border: 1px solid #ffffff80; border-radius: 50%; background: #183b2bd9; color: #fff; cursor: pointer; }
+.reelControls svg { width: 19px; height: 19px; }
+.reelControls button:focus-visible { outline: 3px solid #d8b65c; outline-offset: 2px; }
+.reel figcaption { padding-top: 10px; font-size: 14px; }
+.reel figcaption a { display: inline-flex; align-items: center; min-height: 44px; color: #31533c; text-underline-offset: 4px; }
+.page .evaluationCaption { margin: 2px 0 0; font-size: 16px; }
+.cardMedia { padding: 0 12px; }
+.premiumMedia { align-self: stretch; margin: 0 0 20px; }
+.premiumMedia .reel { width: min(100%,210px); }
+.featuredCard .cardBody { flex: initial; }
+.featuredCard .cardBody:last-child { margin-top: auto; }

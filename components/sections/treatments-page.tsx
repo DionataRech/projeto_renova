@@ -1,6 +1,8 @@
 "use client";
 
-import Image from "next/image";
+import { useRef } from "react";
+import { ClinicReel } from "@/components/brand/clinic-reel";
+import { FocusCarousel } from "@/components/brand/focus-carousel";
 import Link from "next/link";
 import { Gem, Heart, Waves, Activity, Zap, Sparkles, Droplets } from "lucide-react";
 import { TreatmentShell, TreatmentContact } from "@/components/brand/treatment-shell";
@@ -20,31 +22,40 @@ const procedures = [
 ];
 
 export function TreatmentsPage() {
+  const localizedMedia = useRef<HTMLDivElement>(null);
   return (
     <TreatmentShell>
-      <div className={styles.intro}>
-        <h1>Tratamentos</h1>
-        <p>Nosso foco é o cuidado corporal.</p>
-      </div>
+      <h1 className="sr-only">Tratamentos corporais da Renova Clinic</h1>
+      <section className={styles.evaluationIntro} aria-label="Antes de escolher um tratamento">
+        <ClinicReel id="DUmOOliCTKi" title="3 motivos para não pular a avaliação" autoPlay />
+        <p className={styles.evaluationCaption}>3 motivos para não pular a avaliação.</p>
+      </section>
 
       <section className={styles.treatmentGrid} aria-label="Principais tratamentos corporais">
-        <Link href="/" className={`${styles.treatmentCard} ${styles.featuredCard}`}>
-          <div className={styles.featuredImage}>
-            <Image src="/images/linkbio/tratamentos.webp" alt="Equipamento de estética, imagem ilustrativa" fill priority
-              sizes="(max-width: 680px) 92vw, 500px" />
-          </div>
+        <article className={`${styles.treatmentCard} ${styles.featuredCard}`}>
           <div className={styles.cardBody}>
             <h2>Gordura localizada</h2>
             <p>Criolipólise: conheça o tratamento, os registros de atendimentos e a avaliação individual.</p>
-            <span className={styles.cardAction}>Conhecer a criolipólise</span>
           </div>
-        </Link>
+          <div ref={localizedMedia} className={styles.cardMedia}>
+            <FocusCarousel label="Gordura localizada" video width="min(280px, 72vw)"
+              onNavigate={() => localizedMedia.current?.querySelectorAll("video").forEach(video => video.pause())}>
+              <ClinicReel id="DUtrfUUkt66" title="Gordura localizada" />
+              <ClinicReel id="DUbpua_kkIN" title="Gordura localizada: conheça o tratamento" />
+              <ClinicReel id="DRxRBFMgN4J" title="Como é a aplicação da criolipólise" />
+            </FocusCarousel>
+          </div>
+          <div className={styles.cardBody}>
+            <Link href="/" className={styles.cardAction}>Conhecer a criolipólise</Link>
+          </div>
+        </article>
         {highlights.map(({ title, icon: Icon, text, topic, placement, premium }) => (
           <article className={`${styles.treatmentCard} ${premium ? styles.premiumCard : ""}`} key={title}>
             <div className={styles.cardBody}>
               <span className={styles.categoryIcon}><Icon aria-hidden="true" strokeWidth={1.3} /></span>
               <h2>{title}</h2>
-              <p>{text}</p>
+              <p>{premium ? "5 motivos para escolher a crio harmonização." : text}</p>
+              {premium && <div className={styles.premiumMedia}><ClinicReel id="DToR7VRCTLD" title="5 motivos para escolher a crio harmonização" /></div>}
               <TreatmentContact treatment={topic} placement={`central_${placement}`} outline>Saiba mais</TreatmentContact>
             </div>
           </article>
